@@ -401,3 +401,43 @@ export async function sendBriefActiveEmail(
     label:   'brief-active',
   });
 }
+
+// ── Pilot request (public landing-page form) ────────────────────────────────
+export interface PilotRequest {
+  name:     string;
+  email:    string;
+  company:  string;
+  role:     string;
+  teamSize: string;
+  message:  string;
+}
+
+/**
+ * Notify the team about a pilot request from the landing page. Returns true
+ * iff a real provider accepted the send, so the API can tell the visitor the
+ * truth instead of a fake "thanks".
+ */
+export async function sendPilotRequestEmail(req: PilotRequest): Promise<boolean> {
+  const esc = (s: string) => s.replace(/[<>&"]/g, ch => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[ch]!);
+  const row = (k: string, v: string) =>
+    `<tr><td style="padding:6px 12px 6px 0;color:#64748B;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0;color:#0F172A">${esc(v) || '—'}</td></tr>`;
+  const html = `<!DOCTYPE html>
+<html><body style="font-family:Inter,Arial,sans-serif;background:#F8FAFC;padding:24px">
+<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;border:1px solid #E2E8F0;overflow:hidden">
+  <div style="background:#0F172A;color:#fff;padding:16px 22px;font-weight:700">New PRISM pilot request</div>
+  <div style="padding:18px 22px">
+    <table style="border-collapse:collapse;font-size:14px">
+      ${row('Name', req.name)}${row('Work email', req.email)}${row('Company', req.company)}
+      ${row('Role', req.role)}${row('Strategy team size', req.teamSize)}${row('What to test', req.message)}
+    </table>
+    <p style="margin:16px 0 0;font-size:12px;color:#64748B">Reply to this email to answer them directly.</p>
+  </div>
+</div></body></html>`;
+  return sendMail({
+    to:      NOTIFY_TO,
+    subject: `Pilot request: ${req.company} (${req.name})`,
+    html,
+    replyTo: req.email,
+    label:   'pilot-request',
+  });
+}
