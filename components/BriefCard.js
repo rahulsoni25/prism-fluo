@@ -1,37 +1,28 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { Coffee, Sparkles, House, Shirt, Footprints, Cpu, Car, Smartphone, Search, FileText, Pencil, X } from 'lucide-react';
 
-// Gradient + colour per status
+// Accent + status pill per brief status
 const STATUS_STYLE = {
-  ready: {
-    gradient: 'linear-gradient(135deg,#065F46 0%,#059669 100%)',
-    pill:     { bg:'rgba(167,243,208,.18)', color:'#A7F3D0', dot:'#34D399' },
-    label:    'Active',
-    icon:     '✓',
-    pulse:    false,
-  },
-  processing: {
-    gradient: 'linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%)',
-    pill:     { bg:'rgba(147,197,253,.18)', color:'#93C5FD', dot:'#60A5FA' },
-    label:    'In Progress',
-    icon:     '⟳',
-    pulse:    true,
-  },
-  waiting_for_data: {
-    gradient: 'linear-gradient(135deg,#78350F 0%,#D97706 100%)',
-    pill:     { bg:'rgba(253,230,138,.18)', color:'#FDE68A', dot:'#FBBF24' },
-    label:    'In Progress',
-    icon:     '⏳',
-    pulse:    true,
-  },
-  draft: {
-    gradient: 'linear-gradient(135deg,#1E293B 0%,#334155 100%)',
-    pill:     { bg:'rgba(148,163,184,.18)', color:'#94A3B8', dot:'#64748B' },
-    label:    'Draft',
-    icon:     '✏',
-    pulse:    false,
-  },
+  ready:            { accent:'#059669', pill:{ bg:'#ECFDF5', color:'#047857', dot:'#10B981' }, label:'Active',      pulse:false },
+  processing:       { accent:'#0369A1', pill:{ bg:'#F0F9FF', color:'#075985', dot:'#0EA5E9' }, label:'In Progress', pulse:true  },
+  waiting_for_data: { accent:'#D97706', pill:{ bg:'#FFFBEB', color:'#B45309', dot:'#F59E0B' }, label:'Waiting for data', pulse:true },
+  draft:            { accent:'#94A3B8', pill:{ bg:'#F1F5F9', color:'#475569', dot:'#94A3B8' }, label:'Draft',       pulse:false },
+};
+
+// SVG icon per category (no emoji icons)
+const CATEGORY_ICON = {
+  'FMCG — Food & Beverages':  Coffee,
+  'FMCG — Personal Care':     Sparkles,
+  'FMCG — Home Care':         House,
+  'Fashion & Apparel':        Shirt,
+  'Sportswear & Footwear':    Footprints,
+  'Electronics & Technology': Cpu,
+  'Automotive':               Car,
+  'Beauty & Cosmetics':       Sparkles,
+  'Telecom':                  Smartphone,
+  'Google Keyword Advertising': Search,
 };
 
 const DEFAULT_STYLE = STATUS_STYLE.draft;
@@ -42,17 +33,16 @@ const CATEGORY_COLOR = {
   'FMCG — Personal Care':     '#EC4899',
   'FMCG — Home Care':         '#059669',
   'Fashion & Apparel':         '#7C3AED',
-  'Sportswear & Footwear':     '#2563EB',
+  'Sportswear & Footwear':     '#0369A1',
   'Electronics & Technology':  '#0891B2',
   'Automotive':                '#DC2626',
   'Beauty & Cosmetics':        '#EC4899',
   'Telecom':                   '#7C3AED',
 };
-const DEFAULT_COLOR = '#2563EB';
+const DEFAULT_COLOR = '#0369A1';
 
 export default function BriefCard({
   href,
-  icon,
   brand,
   meta,
   tags = [],
@@ -68,6 +58,7 @@ export default function BriefCard({
   const [deleting, setDeleting] = useState(false);
   const ss    = STATUS_STYLE[status] || DEFAULT_STYLE;
   const color = CATEGORY_COLOR[category] || DEFAULT_COLOR;
+  const CatIcon = CATEGORY_ICON[category] || FileText;
 
   return (
     <Link href={href || '#'} style={{ display:'block', textDecoration:'none', color:'inherit' }}>
@@ -87,28 +78,21 @@ export default function BriefCard({
           cursor:        'pointer',
         }}
       >
-        {/* ── Gradient header ── */}
+        {/* ── Header ── */}
         <div style={{
-          background:  ss.gradient,
-          padding:     '14px 16px 12px',
+          background:  '#fff',
+          borderTop:   `3px solid ${ss.accent}`,
+          padding:     '14px 16px 10px',
           position:    'relative',
-          overflow:    'hidden',
         }}>
-          {/* Subtle grid texture */}
-          <div style={{
-            position:'absolute', inset:0, opacity:.06,
-            backgroundImage:'repeating-linear-gradient(0deg,transparent,transparent 18px,rgba(255,255,255,.8) 18px,rgba(255,255,255,.8) 19px),repeating-linear-gradient(90deg,transparent,transparent 18px,rgba(255,255,255,.8) 18px,rgba(255,255,255,.8) 19px)',
-          }} />
-
           <div style={{ position:'relative', display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:10 }}>
-            {/* Icon */}
-            <div style={{
+            {/* Category icon */}
+            <div aria-hidden="true" style={{
               width:38, height:38, borderRadius:10,
-              background:'rgba(255,255,255,.15)',
+              background:`${color}14`, color,
               display:'flex', alignItems:'center', justifyContent:'center',
-              fontSize:20, backdropFilter:'blur(4px)',
-              border:'1px solid rgba(255,255,255,.2)',
-            }}>{icon || '📋'}</div>
+              border:`1px solid ${color}26`,
+            }}><CatIcon size={19} strokeWidth={2} /></div>
 
             <div style={{ display:'flex', alignItems:'center', gap:8 }}>
               {/* Status pill */}
@@ -117,7 +101,6 @@ export default function BriefCard({
                 padding:'4px 10px', borderRadius:20,
                 background: ss.pill.bg,
                 border:`1px solid ${ss.pill.dot}40`,
-                backdropFilter:'blur(4px)',
               }}>
                 <span style={{
                   width:6, height:6, borderRadius:'50%',
@@ -125,7 +108,7 @@ export default function BriefCard({
                   display:'inline-block',
                   animation: ss.pulse ? 'bcpulse 1.5s ease-in-out infinite' : 'none',
                 }} />
-                <span style={{ fontSize:10, fontWeight:800, color: ss.pill.color, letterSpacing:'.06em', textTransform:'uppercase' }}>
+                <span style={{ fontSize:10, fontWeight:700, color: ss.pill.color, letterSpacing:'.06em', textTransform:'uppercase' }}>
                   {ss.label}
                 </span>
               </div>
@@ -141,19 +124,19 @@ export default function BriefCard({
                   title="Edit brief"
                   style={{
                     width:26, height:26, borderRadius:8,
-                    background:'rgba(255,255,255,.15)',
-                    border:'1px solid rgba(255,255,255,.25)',
-                    color:'rgba(255,255,255,.85)',
+                    background:'#fff',
+                    border:'1px solid #E2E8F0',
+                    color:'#475569',
                     fontSize:12, fontWeight:700,
                     display:'flex', alignItems:'center', justifyContent:'center',
                     cursor:'pointer',
                     transition:'all .15s',
-                    backdropFilter:'blur(4px)',
                     flexShrink:0,
                     lineHeight:1,
                   }}
+                  aria-label="Edit brief"
                 >
-                  ✎
+                  <Pencil size={13} />
                 </button>
               )}
 
@@ -171,19 +154,19 @@ export default function BriefCard({
                   title="Delete brief"
                   style={{
                     width:26, height:26, borderRadius:8,
-                    background: deleting ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.15)',
-                    border:'1px solid rgba(255,255,255,.25)',
-                    color:'rgba(255,255,255,.8)',
+                    background: deleting ? '#F8FAFC' : '#fff',
+                    border:'1px solid #E2E8F0',
+                    color:'#64748B',
                     fontSize:13, fontWeight:700,
                     display:'flex', alignItems:'center', justifyContent:'center',
                     cursor: deleting ? 'not-allowed' : 'pointer',
                     transition:'all .15s',
-                    backdropFilter:'blur(4px)',
                     flexShrink:0,
                     lineHeight:1,
                   }}
+                  aria-label="Delete brief"
                 >
-                  {deleting ? '…' : '×'}
+                  {deleting ? '…' : <X size={14} />}
                 </button>
               )}
             </div>
@@ -191,15 +174,14 @@ export default function BriefCard({
 
           {/* Brand name */}
           <div style={{
-            fontSize:17, fontWeight:800, color:'#fff',
-            letterSpacing:'-.3px', lineHeight:1.2,
-            textShadow:'0 1px 3px rgba(0,0,0,.2)',
+            fontFamily:'var(--font-head)', fontSize:20, fontWeight:400, color:'#020617',
+            lineHeight:1.2,
           }}>{brand}</div>
         </div>
 
         {/* ── Card body ── */}
         <div style={{ padding:'10px 14px 0' }}>
-          <div style={{ fontSize:10.5, color:'#94A3B8', marginBottom:6, lineHeight:1.45 }}>{meta}</div>
+          <div style={{ fontSize:11.5, color:'#64748B', marginBottom:6, lineHeight:1.45 }}>{meta}</div>
 
           {tags.length > 0 && (
             <div style={{ display:'flex', flexWrap:'wrap', gap:4, marginBottom:8 }}>

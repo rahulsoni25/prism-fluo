@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import PrismMark from '@/components/PrismMark';
 
 const TEMPLATE_META = {
-  'Executive Briefing':    { icon: '📊', color: '#2563EB' },
+  'Executive Briefing':    { icon: '📊', color: '#0369A1' },
   'Client Pitch Deck':     { icon: '🎯', color: '#7C3AED' },
   'Deep Dive Analysis':    { icon: '🔍', color: '#4F46E5' },
   'Board Presentation':    { icon: '🏛️', color: '#334155' },
@@ -17,7 +18,7 @@ const DEFAULT_META = { icon: '📌', color: '#475569' };
 function StatusPill({ status }) {
   const cfg = {
     generated: { dot:'#059669', bg:'rgba(5,150,105,.1)',  text:'#059669', label:'Ready'      },
-    generating: { dot:'#2563EB', bg:'rgba(37,99,235,.1)', text:'#2563EB', label:'Generating…' },
+    generating: { dot:'#0369A1', bg:'rgba(3,105,161,.1)', text:'#0369A1', label:'Generating…' },
     failed:     { dot:'#DC2626', bg:'rgba(220,38,38,.1)', text:'#DC2626', label:'Failed'      },
   }[status] || { dot:'#94A3B8', bg:'rgba(148,163,184,.1)', text:'#94A3B8', label:status };
   return (
@@ -113,7 +114,7 @@ function EmptyState() {
 
       <div style={{ display:'flex', flexDirection:'column', gap:10, textAlign:'left', marginBottom:36 }}>
         {[
-          { n:1, color:'#2563EB', bg:'#EFF6FF', border:'#BFDBFE', title:'Open any Analysis', sub:'Go to My Analyses and pick a report' },
+          { n:1, color:'#0369A1', bg:'#F0F9FF', border:'#BFDBFE', title:'Open any Analysis', sub:'Go to My Analyses and pick a report' },
           { n:2, color:'#7C3AED', bg:'#F5F3FF', border:'#DDD6FE', title:'Click "Generate Presentation"', sub:'Top-right of the report, next to export buttons' },
           { n:3, color:'#059669', bg:'#ECFDF5', border:'#A7F3D0', title:'Pick a template & download', sub:'7 styles including Executive, Client Pitch, Board…' },
         ].map(s => (
@@ -132,9 +133,9 @@ function EmptyState() {
 
       <Link href="/insights" style={{ display:'inline-flex', alignItems:'center', gap:8,
         padding:'13px 28px', borderRadius:12,
-        background:'linear-gradient(135deg,#2563EB,#7C3AED)',
+        background:'linear-gradient(135deg,#0369A1,#0C4A6E)',
         color:'#fff', fontWeight:700, fontSize:14, textDecoration:'none',
-        boxShadow:'0 6px 20px rgba(37,99,235,.3)' }}>
+        boxShadow:'0 6px 20px rgba(3,105,161,.3)' }}>
         View My Analyses →
       </Link>
     </div>
@@ -158,7 +159,7 @@ export default function PresentationsPage() {
       <div style={{ background:'#0F172A' }}>
         <nav className="nav">
           <Link href="/dashboard" className="nav-brand" style={{ textDecoration:'none' }}>
-            <div className="nav-prism-icon">P</div>
+            <div className="nav-prism-icon"><PrismMark size={20} /></div>
             <span className="nav-prism-text">PRISM</span>
           </Link>
           <div className="nav-links">

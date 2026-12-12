@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import PrismMark from '@/components/PrismMark';
 
 export default function Signup() {
   const router = useRouter();
@@ -61,7 +62,7 @@ export default function Signup() {
             <br />Click the link in that email to activate your account and sign in.
           </p>
           <div style={{
-            background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 12,
+            background: '#F0F9FF', border: '1px solid #BFDBFE', borderRadius: 12,
             padding: '14px 18px', marginBottom: 24, fontSize: 13, color: '#1D4ED8',
           }}>
             ⏰ The link expires in <strong>24 hours</strong>.
@@ -76,7 +77,7 @@ export default function Signup() {
           </button>
           <div style={{ fontSize: 13, color: '#6B7280' }}>
             Already verified?{' '}
-            <Link href="/login" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+            <Link href="/login" style={{ color: '#0369A1', fontWeight: 600, textDecoration: 'none' }}>
               Sign In
             </Link>
           </div>
@@ -93,14 +94,14 @@ export default function Signup() {
     <div className="screen screen-login fade-in">
       <div className="login-card" style={{ maxWidth: 420 }}>
         <div className="login-logo">
-          <div className="login-logo-icon">P</div>
+          <div className="login-logo-icon"><PrismMark size={26} /></div>
           <div className="login-logo-text">PRISM</div>
         </div>
         <h2 style={{ textAlign: 'center', marginBottom: 4, color: '#111827', fontSize: 20, fontWeight: 800 }}>
           Create your account
         </h2>
         <p className="login-tagline" style={{ marginBottom: 24 }}>
-          Agency Intelligence Platform — insights powered by live data
+          Human-led insight for agencies, brands and media owners
         </p>
 
         <form onSubmit={handleSignup} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -202,7 +203,7 @@ export default function Signup() {
 
         <div style={{ textAlign: 'center', marginTop: 20, fontSize: 13, color: '#6B7280' }}>
           Already have an account?{' '}
-          <Link href="/login" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+          <Link href="/login" style={{ color: '#0369A1', fontWeight: 600, textDecoration: 'none' }}>
             Sign In
           </Link>
         </div>

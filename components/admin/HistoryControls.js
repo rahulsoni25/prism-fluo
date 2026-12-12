@@ -57,8 +57,8 @@ export default function HistoryControls({ range, onRange, rows, filename, counts
               onClick={() => onRange(r.key)}
               style={{
                 padding: '5px 11px', borderRadius: 14,
-                border: `1.5px solid ${active ? '#2563EB' : '#E2E8F0'}`,
-                background: active ? '#EFF6FF' : '#fff',
+                border: `1.5px solid ${active ? '#0369A1' : '#E2E8F0'}`,
+                background: active ? '#F0F9FF' : '#fff',
                 color: active ? '#1E40AF' : '#475569',
                 fontSize: 11.5, fontWeight: 700, cursor: 'pointer',
                 fontFamily: 'inherit',

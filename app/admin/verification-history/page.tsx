@@ -78,7 +78,7 @@ export default function VerificationHistoryPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* ── Admin header ── */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -133,7 +133,7 @@ export default function VerificationHistoryPage() {
                 <div key={agent} style={{ display: 'grid', gridTemplateColumns: '140px 1fr 40px', gap: 10, alignItems: 'center', marginBottom: 6, fontSize: 12 }}>
                   <span style={{ color: '#475569', fontWeight: 600 }}>{AGENT_LABEL[agent] || agent}</span>
                   <div style={{ height: 8, background: '#F1F5F9', borderRadius: 4, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg,#2563EB,#7C3AED)', borderRadius: 4 }} />
+                    <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg,#0369A1,#0EA5E9)', borderRadius: 4 }} />
                   </div>
                   <span style={{ textAlign: 'right', fontWeight: 700, color: '#0F172A' }}>{count}</span>
                 </div>
@@ -178,7 +178,7 @@ export default function VerificationHistoryPage() {
                     flex: 1,
                     height: `${(d.findings / maxTrend) * 100}%`,
                     minHeight: d.runs > 0 ? 2 : 0,
-                    background: d.findings > 0 ? 'linear-gradient(180deg,#7C3AED,#2563EB)' : '#E2E8F0',
+                    background: d.findings > 0 ? 'linear-gradient(180deg,#7C3AED,#0369A1)' : '#E2E8F0',
                     borderRadius: '3px 3px 0 0',
                     transition: 'opacity .15s',
                   }}
@@ -211,8 +211,8 @@ export default function VerificationHistoryPage() {
                 <button key={f} onClick={() => setFilter(f)}
                   style={{
                     padding: '5px 12px', borderRadius: 14,
-                    border: `1.5px solid ${filter === f ? (SEV_COLOR[f] || '#2563EB') : '#E2E8F0'}`,
-                    background: filter === f ? (SEV_BG[f] || '#EFF6FF') : '#fff',
+                    border: `1.5px solid ${filter === f ? (SEV_COLOR[f] || '#0369A1') : '#E2E8F0'}`,
+                    background: filter === f ? (SEV_BG[f] || '#F0F9FF') : '#fff',
                     color:      filter === f ? (SEV_COLOR[f] || '#1D4ED8') : '#475569',
                     fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', textTransform: 'capitalize',
                   }}>

@@ -2094,7 +2094,7 @@ function AnalysisDetail({ id }) {
                       onClick={() => setActiveBucket(granularParent)}
                       style={{
                         marginTop: 14, padding: '7px 16px',
-                        background: '#2563EB', color: '#fff', fontWeight: 700,
+                        background: '#0369A1', color: '#fff', fontWeight: 700,
                         fontSize: 12, border: 'none', borderRadius: 8,
                         cursor: 'pointer', fontFamily: 'inherit',
                       }}>

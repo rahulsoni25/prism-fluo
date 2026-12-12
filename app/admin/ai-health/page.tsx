@@ -65,7 +65,7 @@ function ProbePanel() {
         </div>
         <button onClick={run} disabled={running} style={{
           padding: '8px 16px', borderRadius: 10, border: 'none',
-          background: running ? '#94A3B8' : 'linear-gradient(135deg,#2563EB,#7C3AED)',
+          background: running ? '#94A3B8' : 'linear-gradient(135deg,#0369A1,#0C4A6E)',
           color: '#fff', fontSize: 12.5, fontWeight: 700, cursor: running ? 'wait' : 'pointer',
           fontFamily: 'inherit',
         }}>
@@ -156,7 +156,7 @@ export default function AiHealthPanel() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -282,8 +282,8 @@ export default function AiHealthPanel() {
                   onClick={() => setFilter(f)}
                   style={{
                     padding: '5px 12px', borderRadius: 14,
-                    border: `1.5px solid ${filter === f ? ((SEV_COLOR as any)[f] || '#2563EB') : '#E2E8F0'}`,
-                    background: filter === f ? ((SEV_BG as any)[f] || '#EFF6FF') : '#fff',
+                    border: `1.5px solid ${filter === f ? ((SEV_COLOR as any)[f] || '#0369A1') : '#E2E8F0'}`,
+                    background: filter === f ? ((SEV_BG as any)[f] || '#F0F9FF') : '#fff',
                     color: filter === f ? ((SEV_COLOR as any)[f] || '#1D4ED8') : '#475569',
                     fontSize: 11, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', textTransform: 'capitalize',
                   }}

@@ -471,7 +471,7 @@ function NewBriefInner() {
                               : `⚡ ${n} / ${total} sources ready`}
                         </span>
                         {n > 0 && (
-                          <span style={{ fontSize: 11, fontWeight: 800, color: n === total ? '#059669' : '#2563EB' }}>
+                          <span style={{ fontSize: 11, fontWeight: 800, color: n === total ? '#059669' : '#0369A1' }}>
                             {Math.round(n / total * 100)}%
                           </span>
                         )}

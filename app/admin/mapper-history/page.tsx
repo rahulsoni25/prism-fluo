@@ -105,7 +105,7 @@ export default function MapperHistoryPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -138,7 +138,7 @@ export default function MapperHistoryPage() {
             { label: 'Bytes saved',      value: fmtBytes(data.totals.bytesSaved),      color: '#059669' },
             { label: 'Avg grade',        value: `${Number(data.totals.avgGrade).toFixed(1)}/10`, color: gradeColor(Number(data.totals.avgGrade)) },
             { label: 'Ready (10/10)',    value: data.totals.readyCount.toString(),     color: '#059669' },
-            { label: 'Compressed',       value: data.totals.compressedCount.toString(), color: '#2563EB' },
+            { label: 'Compressed',       value: data.totals.compressedCount.toString(), color: '#0369A1' },
             { label: 'Had blockers',     value: data.totals.blockerCount.toString(),   color: data.totals.blockerCount > 0 ? '#DC2626' : '#64748B' },
           ].map(c => (
             <div key={c.label} style={{ background: '#fff', borderRadius: 14, padding: '14px 18px', boxShadow: '0 1px 3px rgba(0,0,0,.04)' }}>
@@ -159,7 +159,7 @@ export default function MapperHistoryPage() {
               <div key={k.kind} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 80px 100px', gap: 10, alignItems: 'center', marginBottom: 6, fontSize: 12 }}>
                 <span style={{ color: '#475569', fontWeight: 600 }}>{KIND_LABEL[k.kind] || k.kind}</span>
                 <div style={{ height: 8, background: '#F1F5F9', borderRadius: 4, overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: `${(k.runs / max) * 100}%`, background: 'linear-gradient(90deg,#2563EB,#7C3AED)', borderRadius: 4 }} />
+                  <div style={{ height: '100%', width: `${(k.runs / max) * 100}%`, background: 'linear-gradient(90deg,#0369A1,#0EA5E9)', borderRadius: 4 }} />
                 </div>
                 <span style={{ textAlign: 'right', fontWeight: 700, color: '#0F172A' }}>{k.runs} runs</span>
                 <span style={{ textAlign: 'right', fontWeight: 600, color: '#059669' }}>{fmtBytes(k.bytesSaved)}</span>
@@ -182,7 +182,7 @@ export default function MapperHistoryPage() {
                     flex: 1,
                     height: `${(d.runs / maxTrend) * 100}%`,
                     minHeight: d.runs > 0 ? 2 : 0,
-                    background: d.runs > 0 ? 'linear-gradient(180deg,#7C3AED,#2563EB)' : '#E2E8F0',
+                    background: d.runs > 0 ? 'linear-gradient(180deg,#7C3AED,#0369A1)' : '#E2E8F0',
                     borderRadius: '3px 3px 0 0',
                   }}
                 />
@@ -217,8 +217,8 @@ export default function MapperHistoryPage() {
                 <button key={f} onClick={() => setFilter(f)}
                   style={{
                     padding: '5px 12px', borderRadius: 14,
-                    border: `1.5px solid ${filter === f ? '#2563EB' : '#E2E8F0'}`,
-                    background: filter === f ? '#EFF6FF' : '#fff',
+                    border: `1.5px solid ${filter === f ? '#0369A1' : '#E2E8F0'}`,
+                    background: filter === f ? '#F0F9FF' : '#fff',
                     color: filter === f ? '#1E40AF' : '#475569',
                     fontSize: 12, fontWeight: 700, cursor: 'pointer',
                   }}>

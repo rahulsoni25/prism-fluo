@@ -72,7 +72,7 @@ export default function ExportHistoryPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -120,7 +120,7 @@ export default function ExportHistoryPage() {
               <div key={f.format} style={{ display: 'grid', gridTemplateColumns: '60px 1fr 80px 80px', gap: 10, alignItems: 'center', marginBottom: 6, fontSize: 12 }}>
                 <span style={{ color: '#475569', fontWeight: 700 }}>{f.format.toUpperCase()}</span>
                 <div style={{ height: 8, background: '#F1F5F9', borderRadius: 4, overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: `${(f.runs / max) * 100}%`, background: 'linear-gradient(90deg,#2563EB,#7C3AED)', borderRadius: 4 }} />
+                  <div style={{ height: '100%', width: `${(f.runs / max) * 100}%`, background: 'linear-gradient(90deg,#0369A1,#0EA5E9)', borderRadius: 4 }} />
                 </div>
                 <span style={{ textAlign: 'right', fontWeight: 700, color: '#0F172A' }}>{f.runs}</span>
                 <span style={{ textAlign: 'right', fontWeight: 600, color: '#059669' }}>{f.avgConfidence.toFixed(0)}%</span>
@@ -138,7 +138,7 @@ export default function ExportHistoryPage() {
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 80 }}>
               {data.trend30d.map((d, i) => (
                 <div key={i} title={`${d.day}: ${d.runs} export(s), ${d.blocked} blocked`} style={{ flex: 1, position: 'relative' }}>
-                  <div style={{ height: `${(d.runs / maxTrend) * 100}%`, minHeight: d.runs > 0 ? 2 : 0, background: d.runs > 0 ? 'linear-gradient(180deg,#7C3AED,#2563EB)' : '#E2E8F0', borderRadius: '3px 3px 0 0' }} />
+                  <div style={{ height: `${(d.runs / maxTrend) * 100}%`, minHeight: d.runs > 0 ? 2 : 0, background: d.runs > 0 ? 'linear-gradient(180deg,#7C3AED,#0369A1)' : '#E2E8F0', borderRadius: '3px 3px 0 0' }} />
                   {d.blocked > 0 && (
                     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: `${(d.blocked / maxTrend) * 100}%`, background: 'rgba(220, 38, 38, 0.85)', borderRadius: '3px 3px 0 0' }} />
                   )}
@@ -164,8 +164,8 @@ export default function ExportHistoryPage() {
               return (
                 <button key={f} onClick={() => setFilter(f)} style={{
                   padding: '5px 12px', borderRadius: 14,
-                  border: `1.5px solid ${filter === f ? (f === 'all' ? '#2563EB' : ACTION_COLOR[f]) : '#E2E8F0'}`,
-                  background: filter === f ? (f === 'all' ? '#EFF6FF' : ACTION_BG[f]) : '#fff',
+                  border: `1.5px solid ${filter === f ? (f === 'all' ? '#0369A1' : ACTION_COLOR[f]) : '#E2E8F0'}`,
+                  background: filter === f ? (f === 'all' ? '#F0F9FF' : ACTION_BG[f]) : '#fff',
                   color: filter === f ? '#0F172A' : '#475569',
                   fontSize: 12, fontWeight: 700, cursor: 'pointer',
                 }}>{f} · {count}</button>

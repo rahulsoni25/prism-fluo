@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 const INTENT_COLOR = {
   'brand-led':     { fg: '#7C3AED', bg: '#F5F3FF', label: 'Brand-led' },
   'transactional': { fg: '#059669', bg: '#ECFDF5', label: 'Transactional' },
-  'informational': { fg: '#2563EB', bg: '#EFF6FF', label: 'Informational' },
+  'informational': { fg: '#0369A1', bg: '#F0F9FF', label: 'Informational' },
   'category':      { fg: '#64748B', bg: '#F1F5F9', label: 'Category' },
 };
 

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import PrismMark from '@/components/PrismMark';
 
 function initials(nameOrEmail) {
   if (!nameOrEmail) return '··';
@@ -77,7 +78,7 @@ export default function Navbar() {
   return (
     <nav className="nav">
       <Link href="/dashboard" className="nav-brand" style={{ textDecoration: 'none' }}>
-        <div className="nav-prism-icon">P</div>
+        <div className="nav-prism-icon"><PrismMark size={20} /></div>
         <span className="nav-prism-text">PRISM</span>
       </Link>
 
@@ -97,7 +98,7 @@ export default function Navbar() {
             className={`nav-link ${pathname === '/presentations' ? 'active' : ''}`}
             style={{ textDecoration: 'none' }}
           >
-            🎨 Presentations
+            Presentations
           </Link>
         )}
 
@@ -133,7 +134,7 @@ export default function Navbar() {
             className={`nav-link ${pathname === '/analyze' ? 'active' : ''}`}
             style={{ textDecoration: 'none' }}
           >
-            ⚡ Analyze
+            Analyze
           </Link>
         )}
 
@@ -147,7 +148,7 @@ export default function Navbar() {
             className={`nav-link ${pathname.startsWith('/admin') ? 'active' : ''}`}
             style={{ textDecoration: 'none', color: pathname.startsWith('/admin') ? '#6366F1' : undefined }}
           >
-            ⚙ Admin
+            Admin
           </Link>
         )}
       </div>

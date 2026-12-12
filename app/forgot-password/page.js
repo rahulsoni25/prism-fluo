@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import PrismMark from '@/components/PrismMark';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -49,7 +50,7 @@ export default function ForgotPassword() {
     <div className="screen screen-login fade-in">
       <div className="login-card" style={{ maxWidth: 420 }}>
         <div className="login-logo">
-          <div className="login-logo-icon">P</div>
+          <div className="login-logo-icon"><PrismMark size={26} /></div>
           <div className="login-logo-text">PRISM</div>
         </div>
         <h2 style={{ textAlign: 'center', marginBottom: 4, color: '#111827', fontSize: 20, fontWeight: 800 }}>
@@ -86,7 +87,7 @@ export default function ForgotPassword() {
 
         <div style={{ textAlign: 'center', marginTop: 20, fontSize: 13, color: '#6B7280' }}>
           Remembered it?{' '}
-          <Link href="/login" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+          <Link href="/login" style={{ color: '#0369A1', fontWeight: 600, textDecoration: 'none' }}>
             Sign In
           </Link>
         </div>

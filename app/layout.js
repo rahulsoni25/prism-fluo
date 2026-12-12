@@ -1,5 +1,10 @@
 import "./globals.css";
+import { Calistoga, Inter, JetBrains_Mono } from "next/font/google";
 import DbStatusBanner from "@/components/DbStatusBanner";
+
+const display = Calistoga({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 /**
  * Root metadata — drives both the <title>/description fallback for every
@@ -14,39 +19,33 @@ import DbStatusBanner from "@/components/DbStatusBanner";
 export const metadata = {
   metadataBase: new URL('https://prism-fluo.vercel.app'),
   title: {
-    default: "PRISM Council — The brain of a senior strategist, the speed of an intern",
-    template: "%s · PRISM Council",
+    default: "PRISM — Every market signal. One stronger pitch.",
+    template: "%s · PRISM",
   },
   description:
-    "PRISM Council reads your GWI, Comscore, SimilarWeb and Konnect Insights — then writes the brief using your team's frameworks, verified by 7 AI agents before you see it. Built for agency strategists.",
-  keywords: [
-    'agency strategy', 'brand strategy AI', 'GWI insights', 'Konnect Insights',
-    'SimilarWeb analysis', 'Comscore reports', 'keyword strategy',
-    'insight automation', 'pitch deck AI', 'Lowe Lintas', 'India agency tools',
-  ],
+    "Strategists bring together search, social, marketplace sales, trend signals, consumer surveys and category data, and turn them into the insight your brief needs. AI makes it client-ready and seven checking agents test every number.",
   authors: [{ name: 'Fluo Digital' }],
   creator: 'Fluo Digital',
   openGraph: {
     type: 'website',
     locale: 'en_IN',
     url: 'https://prism-fluo.vercel.app',
-    siteName: 'PRISM Council',
-    title: 'PRISM Council — The brain of a senior strategist, the speed of an intern',
+    siteName: 'PRISM',
+    title: 'PRISM — Every market signal. One stronger pitch.',
     description:
-      "Reads your GWI, Comscore, SimilarWeb and Konnect Insights. Writes the brief using your team's frameworks. Verified by 7 AI agents before you see it.",
+      'Human-led insight for agencies, brands and media owners. Every insight answers the brief, and every number is checked.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PRISM Council — The intelligence layer for strategic briefs',
-    description:
-      'AI that follows your team\'s strategic frameworks. Verified by 7 agents. Used by strategists at Lowe Lintas.',
+    title: 'PRISM — Every market signal. One stronger pitch.',
+    description: 'Human-led insight for agencies, brands and media owners. Every number checked.',
   },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <DbStatusBanner />
         {children}

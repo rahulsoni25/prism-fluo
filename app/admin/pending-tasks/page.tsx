@@ -40,7 +40,7 @@ const CRIT = {
 
 const CATEGORY_LABEL: Record<string, { label: string; color: string }> = {
   'hidden-feature':       { label: 'Hidden feature',     color: '#7C3AED' },
-  'decision':             { label: 'Decision',           color: '#2563EB' },
+  'decision':             { label: 'Decision',           color: '#0369A1' },
   'deferred-improvement': { label: 'Deferred',           color: '#64748B' },
   'technical-debt':       { label: 'Tech debt',          color: '#0891B2' },
 };
@@ -48,7 +48,7 @@ const CATEGORY_LABEL: Record<string, { label: string; color: string }> = {
 const STATUS_LABEL: Record<string, { label: string; color: string }> = {
   'open':                  { label: 'Open',                  color: '#DC2626' },
   'parked':                { label: 'Parked',                color: '#64748B' },
-  'in-progress':           { label: 'In progress',           color: '#2563EB' },
+  'in-progress':           { label: 'In progress',           color: '#0369A1' },
   'awaiting-confirmation': { label: 'Awaiting confirmation', color: '#D97706' },
   'resolved':              { label: '✓ Resolved',            color: '#059669' },
 };
@@ -100,7 +100,7 @@ export default function PendingTasksPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -148,8 +148,8 @@ export default function PendingTasksPage() {
           {(['all', 'high', 'medium', 'low'] as const).map(c => (
             <button key={c} onClick={() => setCritFilter(c)} style={{
               padding: '5px 11px', borderRadius: 14,
-              border: `1.5px solid ${critFilter === c ? '#2563EB' : '#E2E8F0'}`,
-              background: critFilter === c ? '#EFF6FF' : '#fff',
+              border: `1.5px solid ${critFilter === c ? '#0369A1' : '#E2E8F0'}`,
+              background: critFilter === c ? '#F0F9FF' : '#fff',
               color: critFilter === c ? '#1E40AF' : '#475569',
               fontSize: 11.5, fontWeight: 700, cursor: 'pointer',
             }}>{c}</button>
@@ -159,8 +159,8 @@ export default function PendingTasksPage() {
           {(['all', 'hidden-feature', 'decision', 'deferred-improvement', 'technical-debt'] as const).map(c => (
             <button key={c} onClick={() => setCatFilter(c)} style={{
               padding: '5px 11px', borderRadius: 14,
-              border: `1.5px solid ${catFilter === c ? '#2563EB' : '#E2E8F0'}`,
-              background: catFilter === c ? '#EFF6FF' : '#fff',
+              border: `1.5px solid ${catFilter === c ? '#0369A1' : '#E2E8F0'}`,
+              background: catFilter === c ? '#F0F9FF' : '#fff',
               color: catFilter === c ? '#1E40AF' : '#475569',
               fontSize: 11.5, fontWeight: 700, cursor: 'pointer',
             }}>{c === 'all' ? 'all' : CATEGORY_LABEL[c]?.label || c}</button>

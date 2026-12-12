@@ -21,7 +21,7 @@ const PLATFORM_DETAILS = {
 };
 
 const BUCKET_DEFS = [
-  { icon: '📝', name: 'Content',       color: 'linear-gradient(90deg,#2563EB,#60A5FA)' },
+  { icon: '📝', name: 'Content',       color: 'linear-gradient(90deg,#0369A1,#60A5FA)' },
   { icon: '🛒', name: 'Commerce',      color: 'linear-gradient(90deg,#059669,#34D399)' },
   { icon: '📢', name: 'Communication', color: 'linear-gradient(90deg,#7C3AED,#A78BFA)' },
   { icon: '🌍', name: 'Culture',       color: 'linear-gradient(90deg,#D97706,#FBBF24)' },
@@ -188,7 +188,7 @@ function ProcessingInner() {
                     <div className="plat-expand">
                       {detail.metrics.map((m, mi) => (
                         <div key={mi} className="plat-expand-row">
-                          <span style={{ color: p.status === 'complete' ? '#059669' : p.status === 'queued' ? '#94A3B8' : '#2563EB' }}>●</span>
+                          <span style={{ color: p.status === 'complete' ? '#059669' : p.status === 'queued' ? '#94A3B8' : '#0369A1' }}>●</span>
                           {m}
                         </div>
                       ))}

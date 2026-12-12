@@ -30,7 +30,7 @@ ChartJS.register(
 
 // ── Design tokens ──────────────────────────────────────────────
 
-const PRIMARY   = '#2563EB';
+const PRIMARY   = '#0369A1';
 const ACCENT    = '#7C3AED';
 const SUCCESS   = '#059669';
 const WARNING   = '#D97706';
@@ -40,7 +40,7 @@ const BORDER    = '#EEF2F7';
 
 // 12-colour palette (bucket-aware order: blues → purples → greens → ambers)
 export const PALETTE = [
-  '#2563EB','#7C3AED','#059669','#D97706',
+  '#0369A1','#7C3AED','#059669','#D97706',
   '#0EA5E9','#8B5CF6','#10B981','#F59E0B',
   '#3B82F6','#A855F7','#34D399','#FBBF24',
 ];

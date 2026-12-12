@@ -77,7 +77,7 @@ export default function AgentsOverviewPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -154,7 +154,7 @@ function CouncilCard({ council: c }: { council: Council }) {
           </div>
         </div>
         {c.link && (
-          <Link href={c.link} style={{ fontSize: 11, fontWeight: 700, color: '#2563EB', textDecoration: 'none', padding: '4px 10px', border: '1px solid #DBEAFE', borderRadius: 12 }}>
+          <Link href={c.link} style={{ fontSize: 11, fontWeight: 700, color: '#0369A1', textDecoration: 'none', padding: '4px 10px', border: '1px solid #DBEAFE', borderRadius: 12 }}>
             Open dashboard →
           </Link>
         )}

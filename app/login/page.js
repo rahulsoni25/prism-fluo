@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
+import PrismMark from '@/components/PrismMark';
 
 const ERROR_MESSAGES = {
   invalid_token: 'That verification link is invalid or has already been used.',
@@ -55,10 +56,10 @@ function LoginInner() {
     <div className="screen screen-login fade-in">
       <div className="login-card">
         <div className="login-logo">
-          <div className="login-logo-icon">P</div>
+          <div className="login-logo-icon"><PrismMark size={26} /></div>
           <div className="login-logo-text">PRISM</div>
         </div>
-        <p className="login-tagline">Agency Intelligence Platform — insights powered by live data</p>
+        <p className="login-tagline">Human-led insight for agencies, brands and media owners</p>
 
         {/* ── OAuth buttons ──
             Server-driven via /api/auth/providers — the button only renders
@@ -139,14 +140,14 @@ function LoginInner() {
           </button>
 
           <div style={{ textAlign: 'center', marginTop: 4, fontSize: 12 }}>
-            <a href="/forgot-password" style={{ color: '#6B7280', textDecoration: 'none' }}>
+            <a href="/forgot-password" style={{ color: '#475569', textDecoration: 'none' }}>
               Forgot password?
             </a>
           </div>
         </form>
 
         <div style={{ textAlign: 'center', marginTop: 20, fontSize: 13, color: '#6B7280' }}>
-          Don't have an account? <a href="/signup" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>Sign Up</a>
+          Don't have an account? <a href="/signup" style={{ color: '#0369A1', fontWeight: 600, textDecoration: 'none' }}>Sign Up</a>
         </div>
       </div>
     </div>

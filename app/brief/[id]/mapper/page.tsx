@@ -145,7 +145,7 @@ export default function MapperPage({ params }: { params: Promise<{ id: string }>
     return (
       <div style={{ minHeight: '100vh', background: '#F0F4FF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 12 }}>
         <div style={{ fontSize: 18, fontWeight: 700, color: '#0F172A' }}>Brief not found</div>
-        <Link href="/dashboard" style={{ color: '#2563EB', fontSize: 13 }}>← Back to dashboard</Link>
+        <Link href="/dashboard" style={{ color: '#0369A1', fontSize: 13 }}>← Back to dashboard</Link>
       </div>
     );
   }
@@ -158,7 +158,7 @@ export default function MapperPage({ params }: { params: Promise<{ id: string }>
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -187,15 +187,15 @@ export default function MapperPage({ params }: { params: Promise<{ id: string }>
               📁 Uploaded Data ({uploads.length} active source{uploads.length !== 1 ? 's' : ''})
             </div>
             <Link href={`/upload?briefId=${briefId}`} style={{
-              fontSize: 12, fontWeight: 700, color: '#2563EB',
+              fontSize: 12, fontWeight: 700, color: '#0369A1',
               padding: '5px 12px', borderRadius: 8,
-              border: '1px solid #DBEAFE', background: '#EFF6FF',
+              border: '1px solid #DBEAFE', background: '#F0F9FF',
               textDecoration: 'none',
             }}>+ Upload more</Link>
           </div>
           {uploads.length === 0 ? (
             <div style={{ padding: 16, textAlign: 'center', color: '#94A3B8', fontSize: 13, background: '#F8FAFC', borderRadius: 10 }}>
-              No data uploaded yet for this brief. <Link href={`/upload?briefId=${briefId}`} style={{ color: '#2563EB', fontWeight: 700 }}>Upload now →</Link>
+              No data uploaded yet for this brief. <Link href={`/upload?briefId=${briefId}`} style={{ color: '#0369A1', fontWeight: 700 }}>Upload now →</Link>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

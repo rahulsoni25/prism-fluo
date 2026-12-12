@@ -85,7 +85,7 @@ export default function HeatmapChart({ data, labels, title, description }) {
               <span className="text-xs text-slate-500">{minValue.toFixed(0)}</span>
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-4 h-4 rounded" style={{ backgroundColor: '#2563eb' }} />
+              <div className="w-4 h-4 rounded" style={{ backgroundColor: '#0369A1' }} />
               <span className="text-xs text-slate-500">{maxValue.toFixed(0)}</span>
             </div>
           </div>

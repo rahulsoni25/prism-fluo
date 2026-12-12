@@ -81,8 +81,8 @@ export default function ChartWrapper({
         ...data,
         datasets: data.datasets?.map((dataset) => ({
           ...dataset,
-          borderColor: dataset.borderColor || '#2563eb',
-          backgroundColor: dataset.backgroundColor || 'rgba(37, 99, 235, 0.1)',
+          borderColor: dataset.borderColor || '#0369A1',
+          backgroundColor: dataset.backgroundColor || 'rgba(3,105,161, 0.1)',
           borderWidth: dataset.borderWidth || 2,
           tension: 0.4,
           fill: dataset.fill !== false,
