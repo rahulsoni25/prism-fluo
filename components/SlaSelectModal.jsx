@@ -157,7 +157,7 @@ export default function SlaSelectModal({ isOpen, onSelect, onBack, briefName = '
     slaTime: {
       fontSize: 12,
       fontWeight: 600,
-      color: '#2563EB',
+      color: '#0369A1',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',

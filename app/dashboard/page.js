@@ -4,17 +4,8 @@ import Navbar from '@/components/Navbar';
 import BriefCard from '@/components/BriefCard';
 import TrendPanel from '@/components/TrendPanel';
 import { useRouter } from 'next/navigation';
+import { Search as SearchIcon, ClipboardList } from 'lucide-react';
 import { formatSlaBadge } from '@/lib/sla';
-
-const CATEGORY_ICONS = {
-  'FMCG — Food & Beverages':  '☕',
-  'Fashion & Apparel':         '👗',
-  'Automotive':                '🚗',
-  'Telecom':                   '📱',
-  'Google Keyword Advertising':'🔍',
-  'Sportswear & Footwear':     '👟',
-  'Beauty & Cosmetics':        '💄',
-};
 
 // Status config — kept only for the filter bar; BriefCard handles its own visuals
 const STATUS_BADGE = {
@@ -133,7 +124,7 @@ export default function Dashboard() {
             <div className="stat-card">
               <div className="stat-label">Total Briefs</div>
               <div className="stat-val">{stats.total}</div>
-              <div className="stat-note">All time</div>
+              <div className="stat-note" style={{ color: 'var(--muted)' }}>All time</div>
             </div>
             <div className="stat-card">
               <div className="stat-label">Insights Ready</div>
@@ -148,9 +139,9 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Data Sources</div>
-              <div className="stat-val" style={{ color: 'var(--primary)' }}>7</div>
-              <div className="stat-note" style={{ color: 'var(--muted)' }}>Platforms connected</div>
+              <div className="stat-label">Drafts</div>
+              <div className="stat-val">{stats.draft || 0}</div>
+              <div className="stat-note" style={{ color: 'var(--muted)' }}>Not submitted yet</div>
             </div>
           </div>
 
@@ -252,7 +243,7 @@ export default function Dashboard() {
                 borderRadius: '12px',
                 color: '#991B1B',
               }}>
-                <strong>⚠ Could not load briefs</strong>
+                <strong>Could not load briefs</strong>
                 <p style={{ margin: '8px 0 0', fontSize: '13px' }}>{error}</p>
                 <button
                   className="btn btn-outline"
@@ -272,7 +263,7 @@ export default function Dashboard() {
                 textAlign: 'center',
                 color: 'var(--muted)',
               }}>
-                <div style={{ fontSize: '40px', marginBottom: '12px' }}>{search ? '🔍' : '📋'}</div>
+                <div style={{ fontSize: '40px', marginBottom: '12px' }}>{search ? <SearchIcon size={36} strokeWidth={1.5} /> : <ClipboardList size={36} strokeWidth={1.5} />}</div>
                 <div style={{ fontWeight: 700, fontSize: '16px', marginBottom: '8px' }}>
                   {search
                     ? `No briefs match "${search}"`
@@ -310,7 +301,6 @@ export default function Dashboard() {
                       ? `/brief/processing?id=${brief.id}`
                       : `/brief/new?from=${brief.id}`
                   }
-                  icon={CATEGORY_ICONS[brief.category] || '📋'}
                   brand={brief.brand}
                   meta={formatMeta(brief)}
                   tags={buildTags(brief)}

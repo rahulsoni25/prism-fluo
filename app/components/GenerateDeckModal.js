@@ -166,9 +166,9 @@ export default function GenerateDeckModal({ analysisId, onClose, onSuccess }) {
               <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
                 <button onClick={handleDownload} disabled={downloading} style={{
                   padding:'14px 0', borderRadius:12, border:'none', cursor: downloading ? 'not-allowed' : 'pointer',
-                  background: downloading ? '#94A3B8' : 'linear-gradient(135deg,#2563EB,#7C3AED)',
+                  background: downloading ? '#94A3B8' : 'linear-gradient(135deg,#0369A1,#0C4A6E)',
                   color:'#fff', fontSize:15, fontWeight:800,
-                  boxShadow: downloading ? 'none' : '0 8px 24px rgba(37,99,235,.35)',
+                  boxShadow: downloading ? 'none' : '0 8px 24px rgba(3,105,161,.35)',
                   display:'flex', alignItems:'center', justifyContent:'center', gap:8,
                   transition:'all .15s',
                 }}>

@@ -15,11 +15,17 @@
  */
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+
+// Public marketing pages never show the banner: a prospect has no data to lose.
+const PUBLIC_MARKETING = ['/', '/council', '/story'];
 
 export default function DbStatusBanner() {
   const [status, setStatus] = useState('checking');  // 'checking' | 'ok' | 'down'
   const [lastCheck, setLastCheck] = useState(null);
   const [checking, setChecking] = useState(false);
+  const pathname = usePathname();
+  const isPublic = PUBLIC_MARKETING.includes(pathname);
 
   async function ping() {
     setChecking(true);
@@ -35,12 +41,13 @@ export default function DbStatusBanner() {
   }
 
   useEffect(() => {
+    if (isPublic) return;
     ping();
     const t = setInterval(ping, 30_000);  // every 30s
     return () => clearInterval(t);
-  }, []);
+  }, [isPublic]);
 
-  if (status !== 'down') return null;
+  if (isPublic || status !== 'down') return null;
 
   return (
     <div

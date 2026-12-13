@@ -114,7 +114,7 @@ export default function AdminPagesPanel() {
       )}
 
       {/* Admin Header */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -276,9 +276,9 @@ export default function AdminPagesPanel() {
                       disabled={isSaving}
                       style={{
                         padding: '6px 14px', borderRadius: 8, border: 'none',
-                        background: 'linear-gradient(135deg,#2563EB,#7C3AED)', color: '#fff',
+                        background: 'linear-gradient(135deg,#0369A1,#0C4A6E)', color: '#fff',
                         fontSize: 12, fontWeight: 700, cursor: 'pointer',
-                        fontFamily: 'inherit', boxShadow: '0 2px 8px rgba(37,99,235,.3)',
+                        fontFamily: 'inherit', boxShadow: '0 2px 8px rgba(3,105,161,.3)',
                         opacity: isSaving ? .5 : 1,
                       }}
                     >

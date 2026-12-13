@@ -439,7 +439,7 @@ export default function TrendPanel({ defaultKeyword = '', brandContext = '' }) {
 
       {/* ── Panel header (dark band matching insights-hero) ── */}
       <div style={{
-        background: 'linear-gradient(135deg, #0F172A, #1E1B4B)',
+        background: 'linear-gradient(135deg, #0F172A, #0C4A6E)',
         padding: '18px 24px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         flexWrap: 'wrap', gap: 10,

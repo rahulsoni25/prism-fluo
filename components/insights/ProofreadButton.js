@@ -98,8 +98,8 @@ export default function ProofreadButton({ analysisId }) {
                       disabled={loading || !report}
                       style={{
                         padding: '5px 12px', borderRadius: 14,
-                        border: `1.5px solid ${filter === s ? (sevColor[s] || '#2563EB') : '#E2E8F0'}`,
-                        background: filter === s ? (sevBg[s] || '#EFF6FF') : '#fff',
+                        border: `1.5px solid ${filter === s ? (sevColor[s] || '#0369A1') : '#E2E8F0'}`,
+                        background: filter === s ? (sevBg[s] || '#F0F9FF') : '#fff',
                         color: filter === s ? (sevColor[s] || '#1D4ED8') : '#475569',
                         fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
                         textTransform: 'capitalize',

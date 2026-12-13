@@ -27,9 +27,9 @@ function buildStandardData(chart: ChartSpec, data: any[]) {
       label: chart.yCol ?? '',
       data: entries.map(e => e[1]),
       backgroundColor: chart.type === 'pie'
-        ? ['#2563EB','#7C3AED','#059669','#D97706','#DC2626','#0891B2']
-        : 'rgba(37, 99, 235, 0.85)',
-      borderColor: (chart.type === 'line' || chart.type === 'area') ? 'rgba(37,99,235,1)' : undefined,
+        ? ['#0369A1','#7C3AED','#059669','#D97706','#DC2626','#0891B2']
+        : 'rgba(3,105,161, 0.85)',
+      borderColor: (chart.type === 'line' || chart.type === 'area') ? 'rgba(3,105,161,1)' : undefined,
       borderRadius: 6,
       fill: chart.type === 'area',
     }],
@@ -41,13 +41,13 @@ function buildCrossData(chart: ChartSpec) {
 }
 function buildScatterData(chart: ChartSpec, data: any[]) {
   const points = data.map(row => ({ x: parseFloat(row[chart.xCol!]) || 0, y: parseFloat(row[chart.yCol!]) || 0 })).filter(p => !isNaN(p.x) && !isNaN(p.y)).slice(0, 200);
-  return { datasets: [{ label: `${chart.xCol} vs ${chart.yCol}`, data: points, backgroundColor: 'rgba(37,99,235,0.6)', pointRadius: 4 }] };
+  return { datasets: [{ label: `${chart.xCol} vs ${chart.yCol}`, data: points, backgroundColor: 'rgba(3,105,161,0.6)', pointRadius: 4 }] };
 }
 function buildBubbleData(chart: ChartSpec, data: any[]) {
   const zVals = data.map(r => parseFloat(r[chart.zCol!]) || 0).filter(v => !isNaN(v));
   const zMax  = Math.max(...zVals, 1);
   const points = data.map(row => ({ x: parseFloat(row[chart.xCol!]) || 0, y: parseFloat(row[chart.yCol!]) || 0, r: Math.max(3, ((parseFloat(row[chart.zCol!]) || 0) / zMax) * 20) })).filter(p => !isNaN(p.x) && !isNaN(p.y)).slice(0, 50);
-  return { datasets: [{ label: `${chart.xCol}/${chart.yCol}/${chart.zCol}`, data: points, backgroundColor: 'rgba(37,99,235,0.5)' }] };
+  return { datasets: [{ label: `${chart.xCol}/${chart.yCol}/${chart.zCol}`, data: points, backgroundColor: 'rgba(3,105,161,0.5)' }] };
 }
 function buildRadarData(chart: ChartSpec, data: any[]) {
   const yCols = chart.yCols ?? [];
@@ -60,7 +60,7 @@ function buildRadarData(chart: ChartSpec, data: any[]) {
     yCols.forEach((col, i) => { groups[k].sums[i] += parseFloat(row[col]) || 0; });
   });
   const labels = Object.keys(groups).slice(0, 6);
-  const COLORS = ['rgba(37,99,235,0.7)','rgba(124,58,237,0.7)','rgba(5,150,105,0.7)','rgba(217,119,6,0.7)','rgba(220,38,38,0.7)','rgba(8,145,178,0.7)'];
+  const COLORS = ['rgba(3,105,161,0.7)','rgba(124,58,237,0.7)','rgba(5,150,105,0.7)','rgba(217,119,6,0.7)','rgba(220,38,38,0.7)','rgba(8,145,178,0.7)'];
   return { labels: yCols, datasets: labels.map((grp, i) => ({ label: grp, data: groups[grp].sums.map((s, j) => groups[grp].count > 0 ? s / groups[grp].count : 0), backgroundColor: COLORS[i % COLORS.length].replace('0.7','0.15'), borderColor: COLORS[i % COLORS.length], pointBackgroundColor: COLORS[i % COLORS.length] })) };
 }
 function buildChartData(chart: ChartSpec, data: any[]) {
@@ -91,7 +91,7 @@ interface FileEntry {
 
 // ─── PRISM bucket colours ─────────────────────────────────────
 const BUCKET_COLORS: Record<string, string> = {
-  content:       '#2563EB',
+  content:       '#0369A1',
   commerce:      '#059669',
   communication: '#7C3AED',
   culture:       '#D97706',
@@ -917,7 +917,7 @@ function UploadDataInner() {
 
   // ── Bucket display config ────────────────────────────────────
   const BUCKET_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-    content:       { label:'📝 Content',       color:'#2563EB', bg:'#EFF6FF', border:'#BFDBFE' },
+    content:       { label:'📝 Content',       color:'#0369A1', bg:'#F0F9FF', border:'#BFDBFE' },
     commerce:      { label:'🛒 Commerce',      color:'#059669', bg:'#ECFDF5', border:'#A7F3D0' },
     communication: { label:'📢 Comms',         color:'#7C3AED', bg:'#F5F3FF', border:'#DDD6FE' },
     culture:       { label:'🌍 Culture',       color:'#D97706', bg:'#FFFBEB', border:'#FDE68A' },
@@ -930,7 +930,7 @@ function UploadDataInner() {
 
   const FILE_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
     pending:   { label:'Queued',    color:'#94A3B8', bg:'#F1F5F9' },
-    uploading: { label:'Uploading', color:'#2563EB', bg:'#EFF6FF' },
+    uploading: { label:'Uploading', color:'#0369A1', bg:'#F0F9FF' },
     analyzing: { label:'Analysing', color:'#7C3AED', bg:'#F5F3FF' },
     done:      { label:'Done',      color:'#059669', bg:'#ECFDF5' },
     error:     { label:'Error',     color:'#DC2626', bg:'#FEF2F2' },
@@ -957,7 +957,7 @@ function UploadDataInner() {
 
       {/* Hero bar */}
       <div style={{
-        background:'linear-gradient(135deg,#0F172A 0%,#1E1B4B 60%,#1E3A8A 100%)',
+        background:'linear-gradient(135deg,#0F172A 0%,#0C4A6E 60%,#1E3A8A 100%)',
         padding:'36px 24px 32px',
       }}>
         <div style={{ maxWidth:760, margin:'0 auto' }}>
@@ -1016,11 +1016,11 @@ function UploadDataInner() {
         {!selectedBrief && !urlBriefId && (
           <div style={{
             borderRadius:24, border:'2px dashed #C7D2FE',
-            background:'linear-gradient(135deg,#EFF6FF,#F5F3FF)',
+            background:'linear-gradient(135deg,#F0F9FF,#F5F3FF)',
             padding:'56px 40px', textAlign:'center',
           }}>
             <div style={{ width:72, height:72, borderRadius:20, margin:'0 auto 20px',
-              background:'linear-gradient(135deg,#2563EB,#7C3AED)',
+              background:'linear-gradient(135deg,#0369A1,#0C4A6E)',
               display:'flex', alignItems:'center', justifyContent:'center',
               boxShadow:'0 12px 32px rgba(99,102,241,.35)' }}>
               <UploadCloud size={32} color="#fff" />
@@ -1033,9 +1033,9 @@ function UploadDataInner() {
             </p>
             <button onClick={() => setShowBriefModal(true)} style={{
               padding:'13px 32px', borderRadius:12, border:'none', cursor:'pointer',
-              background:'linear-gradient(135deg,#2563EB,#7C3AED)',
+              background:'linear-gradient(135deg,#0369A1,#0C4A6E)',
               color:'#fff', fontSize:14, fontWeight:800,
-              boxShadow:'0 8px 24px rgba(37,99,235,.35)',
+              boxShadow:'0 8px 24px rgba(3,105,161,.35)',
             }}>
               Select Brief →
             </button>
@@ -1123,7 +1123,7 @@ function UploadDataInner() {
                     border:'1.5px solid #F1F5F9',
                     boxShadow:'0 2px 8px rgba(0,0,0,.04)' }}>
                     <div style={{ width:36, height:36, borderRadius:10, flexShrink:0,
-                      background: e.file.name.endsWith('.pdf') ? '#FEF2F2' : '#EFF6FF',
+                      background: e.file.name.endsWith('.pdf') ? '#FEF2F2' : '#F0F9FF',
                       display:'flex', alignItems:'center', justifyContent:'center', fontSize:16 }}>
                       {e.file.name.endsWith('.pdf') ? '📄' : '📊'}
                     </div>
@@ -1180,7 +1180,7 @@ function UploadDataInner() {
                     onClick={() => saveAndRedirect(accumulatedCharts, firstUploadId, allFileNames)}
                     style={{
                       flex:2, padding:'13px 24px', borderRadius:14, border:'none', cursor:'pointer',
-                      background:'linear-gradient(135deg,#2563EB,#7C3AED)',
+                      background:'linear-gradient(135deg,#0369A1,#0C4A6E)',
                       color:'#fff', fontSize:14, fontWeight:800,
                       fontFamily:'inherit', transition:'all .15s',
                       display:'flex', alignItems:'center', justifyContent:'center', gap:8,
@@ -1205,7 +1205,7 @@ function UploadDataInner() {
             border: '2px solid #6366F1', background: '#fff',
             overflow: 'hidden', boxShadow: '0 8px 32px rgba(99,102,241,.18)' }}>
             {/* Header */}
-            <div style={{ background: 'linear-gradient(135deg,#1E1B4B,#1E3A8A)',
+            <div style={{ background: 'linear-gradient(135deg,#0C4A6E,#1E3A8A)',
               padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 12 }}>
               <div style={{ width: 36, height: 36, borderRadius: 10,
                 background: 'rgba(99,102,241,.35)', border: '1px solid rgba(165,180,252,.4)',

@@ -103,7 +103,7 @@ export default function CompressPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#F0F4FF', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: 'linear-gradient(135deg,#0F172A,#1E1B4B)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'linear-gradient(135deg,#0F172A,#0C4A6E)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link href="/dashboard" style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -134,8 +134,8 @@ export default function CompressPage() {
           }}
           onClick={() => inputRef.current?.click()}
           style={{
-            background: drag ? '#EFF6FF' : '#fff',
-            border: `2px dashed ${drag ? '#2563EB' : '#CBD5E1'}`,
+            background: drag ? '#F0F9FF' : '#fff',
+            border: `2px dashed ${drag ? '#0369A1' : '#CBD5E1'}`,
             borderRadius: 14, padding: '40px 24px',
             textAlign: 'center', cursor: 'pointer',
             marginBottom: 20,

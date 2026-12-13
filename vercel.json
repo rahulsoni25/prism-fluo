@@ -2,7 +2,9 @@
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
   "installCommand": "npm ci",
-  "regions": ["sfo1"],
+  "regions": [
+    "sfo1"
+  ],
   "functions": {
     "app/**": {
       "maxDuration": 60,
@@ -52,13 +54,6 @@
           "value": "geolocation=(), microphone=(), camera=()"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/dashboard",
-      "permanent": false
     }
   ],
   "crons": [

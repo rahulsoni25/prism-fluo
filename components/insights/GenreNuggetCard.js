@@ -78,7 +78,7 @@ export default function GenreNuggetCard({ briefId }) {
               <div style={{
                 height: '100%',
                 width: `${(r.pct / maxPct) * 100}%`,
-                background: 'linear-gradient(90deg,#7C3AED,#2563EB)',
+                background: 'linear-gradient(90deg,#7C3AED,#0369A1)',
                 borderRadius: 4,
               }} />
             </div>

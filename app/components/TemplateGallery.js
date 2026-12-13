@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 
 const TEMPLATE_VISUAL = {
-  executive_briefing:   { icon:'📊', color:'#2563EB', bg:'#EFF6FF', border:'#BFDBFE' },
+  executive_briefing:   { icon:'📊', color:'#0369A1', bg:'#F0F9FF', border:'#BFDBFE' },
   client_pitch:         { icon:'🎯', color:'#7C3AED', bg:'#F5F3FF', border:'#DDD6FE' },
   deep_dive:            { icon:'🔍', color:'#4F46E5', bg:'#EEF2FF', border:'#C7D2FE' },
   board_presentation:   { icon:'🏛️', color:'#334155', bg:'#F8FAFC', border:'#CBD5E1' },
@@ -14,7 +14,7 @@ const TEMPLATE_VISUAL = {
 const DEFAULT_VIS = { icon:'📌', color:'#475569', bg:'#F8FAFC', border:'#E2E8F0' };
 
 const CAT_COLORS = {
-  All:'#0F172A', Executive:'#2563EB', Sales:'#059669',
+  All:'#0F172A', Executive:'#0369A1', Sales:'#059669',
   Research:'#4F46E5', Governance:'#334155', Internal:'#7C3AED',
   Investor:'#D97706', Quick:'#0891B2',
 };

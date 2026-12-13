@@ -18,6 +18,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifySession, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 
 const PUBLIC_PATHS = [
+  '/',            // product landing page (logged-in users bounce to /dashboard)
+  '/council',     // feature / pricing page
+  '/story',       // narrative explainer
   '/login',
   '/signup',
   '/forgot-password',
@@ -27,6 +30,7 @@ const PUBLIC_API_PREFIXES = [
   '/api/auth/',
   '/api/health',
   '/api/version',
+  '/api/pilot',     // public landing-page pilot form (honeypot + rate limit inside)
   '/api/debug-db',
   '/api/migrate',   // one-shot idempotent DDL — safe to expose, no data leak
 ];

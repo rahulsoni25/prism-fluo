@@ -76,14 +76,14 @@ export default function ClientBriefContext({ brief, audienceDescriptor }) {
       padding: '14px 18px',
       background: '#F8FAFC',
       border: '1px solid #E2E8F0',
-      borderLeft: '3px solid #2563EB',
+      borderLeft: '3px solid #0369A1',
       borderRadius: 10,
       maxWidth: 1100,
     }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', marginBottom: truncated ? 8 : 0 }}>
         <span style={{
           fontSize: 10, fontWeight: 800, letterSpacing: '0.12em',
-          textTransform: 'uppercase', color: '#2563EB',
+          textTransform: 'uppercase', color: '#0369A1',
         }}>The Ask</span>
         <span style={{ fontSize: 13.5, color: '#0F172A', lineHeight: 1.55 }}>
           <strong>{brief.brand}</strong>
