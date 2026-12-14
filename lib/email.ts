@@ -80,13 +80,15 @@ async function sendMail(opts: {
   const resend = getResend();
   if (resend) {
     try {
-      await resend.emails.send({
+      // The Resend SDK reports a rejected send in `error` instead of throwing.
+      const { error } = await resend.emails.send({
         from:      RESEND_FROM,
         to:        opts.to,
         subject:   opts.subject,
         html:      opts.html,
         replyTo:   opts.replyTo,
       });
+      if (error) throw new Error(error.message);
       console.log(`[Email] ${label} sent via Resend to`, opts.to);
       return true;
     } catch (err: any) {
