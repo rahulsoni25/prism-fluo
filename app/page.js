@@ -32,7 +32,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
 
 const TITLE = 'PRISM — Every market signal. One stronger pitch.';
 const DESCRIPTION =
-  'Senior strategists read every research source you have against your brief and turn ten different answers into one. AI makes it a polished deck. Every insight answers the brief, and every number is checked.';
+  'Senior strategists read every research source you have against your brief and turn ten different answers into one. AI makes it a polished deck. Every insight answers the brief, and the numbers are checked before delivery.';
 
 export const metadata = {
   title: { absolute: TITLE },
@@ -51,8 +51,6 @@ const ROLES = [
     pains: [
       'The answer is somewhere across survey, sales, social and agency reports, and none of them answers it directly',
       'Your insights team is booked for the next three weeks',
-      'Each agency brings a different number for the same audience',
-      'You pay for the data, but nobody has time to read it end to end',
     ],
   },
   {
@@ -62,8 +60,6 @@ const ROLES = [
     pains: [
       'Hours in spreadsheets before you write a single slide',
       'A chatbot stat looked right, until the client asked where it came from',
-      'Half the night goes on formatting, not thinking',
-      'The story depends on which planner happened to be free',
     ],
   },
   {
@@ -73,31 +69,79 @@ const ROLES = [
     pains: [
       'You promise an answer you can’t build overnight',
       'Brand data and agency data disagree, and the meeting turns into whose number is right',
-      'The real insight gets lost somewhere between the brief, the data and the deck',
     ],
   },
 ];
 
-const LENSES = [
-  { title: 'Search demand', tells: 'What people actively want, at the moment they want it.', alone: 'Why they want it.' },
-  { title: 'Social conversation', tells: 'What people say unprompted, in their own words.', alone: 'Whether the loudest voices are the typical customer.' },
-  { title: 'Marketplace sales', tells: 'What people actually buy, and at what price.', alone: 'What made them choose it.' },
-  { title: 'Trend signals', tells: 'What is rising and fading, and when demand peaks.', alone: 'Whether a spike will last.' },
-  { title: 'Consumer surveys', tells: 'What people think, feel and value.', alone: 'Whether they act on what they say.' },
-  { title: 'Category data', tells: 'How big the category is, who leads it and where it is growing.', alone: 'What is driving the change.' },
+// Anonymised from real PRISM analyses: no brand names, no figures from licensed data.
+const EXAMPLES = [
+  {
+    title: 'The launch nobody was searching for',
+    who: 'Brand manager, weeks before a personal care launch',
+    question: 'We have a new benefit for young men. Will anyone look for it?',
+    found: 'People were not searching for that benefit. The launch had to create the demand, not just capture it.',
+    actions: [
+      ['Brand manager', 'protects the awareness budget'],
+      ['Media planner', 'gets a way in through gaming'],
+      ['Sales team', 'plans a launch offer'],
+    ],
+  },
+  {
+    title: 'One line, two audiences',
+    who: 'Agency planner, rolling out a new snack positioning',
+    question: 'Does our new line mean the same thing to everyone?',
+    found: 'No. Young professionals wanted humour and a quick reset. Mothers, who do the household shopping, needed something quieter.',
+    actions: [
+      ['Planner', 'writes two creative routes, not one'],
+      ['E-commerce lead', 'splits quick-delivery and weekly-basket messages'],
+      ['Client', 'keeps one positioning with two ways to say it'],
+    ],
+  },
 ];
 
-const RESOLVE = [
-  { title: 'Triangulate', body: 'Every source is read against the same brief, not in isolation.' },
-  { title: 'Reconcile', body: 'Where sources disagree, we find out why and tell you, instead of picking the convenient number.' },
-  { title: 'Resolve', body: 'One answer to the brief, with the evidence behind every point and how strongly the sources agree.' },
+// The same six objectives a user can pick on the new-brief form.
+const BRIEF_TYPES = ['New product launch', 'New campaign', 'Brand refresh', 'Market entry', 'Competitive repositioning', 'Annual brand planning'];
+
+// Reworded from real briefs: no brand, person or place names.
+const BRIEF_QUESTIONS = [
+  { title: 'Category', asks: [
+    'Which brands in impulse categories are doing best on social, and why?',
+    'What do people engage with, and what makes them share it?',
+  ] },
+  { title: 'Culture', asks: [
+    'How are people talking about stress, burnout and everyday struggles?',
+    'What counts as comfort food today?',
+  ] },
+  { title: 'Communication', asks: [
+    'Should our tone be sincere, funny or both?',
+    'What makes this shopper stop, watch and trust?',
+  ] },
+  { title: 'Commerce', asks: [
+    'How do we build trust at the store shelf?',
+    'What makes a shopper less hesitant when the retailer recommends us?',
+  ] },
+  { title: 'Consumer', asks: [
+    'Who really is our audience, and what drives them?',
+    'What makes school mornings hard at home?',
+  ] },
+  { title: 'Channels and creators', asks: [
+    'Which platforms and formats fill their feed, and when?',
+    'Who do they trust: someone like them, or someone they look up to?',
+  ] },
+];
+
+// How three people read the same card. Illustrative, like the sample above.
+const READING = [
+  { title: 'Planner', asks: 'does it answer my brief?', then: 'Turns it into a creative route: shareable moments with friends, not a solo craving.' },
+  { title: 'Media or commerce lead', asks: 'is it big enough to move budget?', then: 'Tests a co-streaming partnership and a multipack before scaling.' },
+  { title: 'Client-facing lead', asks: 'can I defend it in the room?', then: 'Says which sources agree, and what is still only a hypothesis.' },
 ];
 
 const FACTS = [
   { n: 'Human', l: 'strategists find every insight' },
   { n: '7', l: 'checking agents on every analysis' },
   { n: '1 brief', l: 'every card mapped back to a question in it' },
-  { n: '4', l: 'lenses: Content, Commerce, Communication, Culture' },
+  { n: '4', l: 'card types: Content, Commerce, Communication, Culture' },
 ];
 
 const STEPS = [
@@ -238,7 +282,7 @@ export default async function Home() {
           <small className={styles.brandTag}>Human insight, AI polish</small>
         </Link>
         <nav className={styles.navLinks} aria-label="Main">
-          <a href="#human">How we work</a>
+          <a href="#examples">Real briefs</a>
           <a href="#how">How it works</a>
           <a href="#sample">Sample report</a>
           <a href="#trust">Why trust it</a>
@@ -250,13 +294,14 @@ export default async function Home() {
           <details className={styles.menu}>
             <summary aria-label="Open menu"><span /><span /><span /></summary>
             <div className={styles.menuPanel}>
-              <a href="#human">How we work</a>
+              <a href="#examples">Real briefs</a>
               <a href="#how">How it works</a>
               <a href="#sample">Sample report</a>
               <a href="#trust">Why trust it</a>
               <a href="#scale">For groups</a>
                   <Link href="/signup">Start a brief</Link>
-              <Link href="/login">Sign in</Link>
+              <Link href="/privacy">Privacy</Link>
+          <Link href="/login">Sign in</Link>
             </div>
           </details>
         </div>
@@ -275,15 +320,14 @@ export default async function Home() {
               We bring together search, social, marketplace sales, trend signals, consumer
               surveys and category data, and our strategists turn them into the insight your
               brief needs. AI makes it client-ready, a team of checking agents
-              tests every number, and a strategist signs off. Insights you can put your name on.
+              reviews the numbers, and a strategist signs off. Insights you can put your name on.
             </p>
             <div className={styles.ctas}>
               <a href="#pilot" className={styles.btnPrimary}>Book a pilot <Icon name="arrow" /></a>
               <a href="#sample" className={styles.btnSecondary}>See a sample report</a>
             </div>
             <p className={styles.heroNote}>
-              Found by people · Built around your brief · Every number checked ·{' '}
-              <Link href="/signup">Or start a brief yourself</Link>
+              Found by people · Built around your brief · Checked before it reaches you
             </p>
           </div>
           <HeroProduct />
@@ -303,6 +347,30 @@ export default async function Home() {
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* ── EXAMPLE BRIEFS ── */}
+        <section className={`${styles.section} ${styles.tint}`} id="examples">
+          <div className={styles.head}>
+            <p className={styles.kicker}>Real briefs</p>
+            <h2>Two questions you may be facing right&nbsp;now.</h2>
+            <p className={styles.lede}>From briefs in India that PRISM has worked on. Brand names and figures are removed.</p>
+          </div>
+          <div className={`${styles.roles} ${styles.rolesTwo}`}>
+            {EXAMPLES.map((e) => (
+              <article key={e.title} className={styles.role}>
+                <p className={styles.roleWho}>{e.title}</p>
+                <p className={styles.roleMoment}><span>{e.who}</span>{e.question}</p>
+                <p><strong>What we found:</strong> {e.found}</p>
+                <ul>
+                  {e.actions.map(([role, act]) => <li key={role}><p><strong>{role}</strong> {act}.</p></li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className={styles.inlineCta}>
+            <a href="#pilot" className={styles.btnPrimary}>Get this for your brief <Icon name="arrow" /></a>
+          </div>
         </section>
 
         {/* ── PROBLEM ── */}
@@ -338,78 +406,6 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ── MANY TOOLS, ONE ANSWER ── */}
-        <section className={styles.section} id="one-answer">
-          <div className={styles.head}>
-            <p className={styles.kicker}>Why it happens</p>
-            <h2>Each source shows part of your market. Together they make the&nbsp;case.</h2>
-            <p className={styles.lede}>
-              One source gives you a fact. Six sources that point the same way give you a
-              pitch the client can&apos;t argue with. Our strategists read each one against your
-              brief and use the others to fill in what it can&apos;t tell you alone.
-            </p>
-          </div>
-          <div className={styles.lenses}>
-            {LENSES.map((l) => (
-              <article key={l.title} className={styles.lens}>
-                <h3>{l.title}</h3>
-                <p className={styles.lensTells}><span>Adds to your pitch</span>{l.tells}</p>
-                <p className={styles.lensBlind}><span>Can&apos;t tell you alone</span>{l.alone}</p>
-              </article>
-            ))}
-          </div>
-          <div className={styles.resolve}>
-            <p className={styles.resolveLabel}>What a strategist does with them</p>
-            <ol>
-              {RESOLVE.map((r, i) => (
-                <li key={r.title}>
-                  <span>{i + 1}</span>
-                  <div>
-                    <h3>{r.title}</h3>
-                    <p>{r.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.resolveNote}>
-              Same method on every brief, so the answer doesn&apos;t depend on who asked or how they phrased it.
-            </p>
-          </div>
-        </section>
-
-        {/* ── AI + STRATEGISTS ── */}
-        <section className={`${styles.section} ${styles.tint}`} id="human">
-          <div className={styles.head}>
-            <p className={styles.kicker}>How we work</p>
-            <h2>People find the insight. AI makes it&nbsp;shine.</h2>
-            <p className={styles.lede}>
-              A chatbot finds a pattern. A strategist asks whether it answers the client&apos;s
-              question, whether it&apos;s new, and whether it can win the pitch. So at PRISM,
-              humans do the thinking and AI does the polish, never the other way round.
-            </p>
-          </div>
-          <div className={styles.duo}>
-            <div className={styles.duoHuman}>
-              <p className={styles.duoLabel}>1. Our strategists find the insight</p>
-              <ul>
-                <li><Icon name="check" />Read your brief and the client&apos;s real question</li>
-                <li><Icon name="check" />Read across your survey, search, social and sales data, and weigh where they agree</li>
-                <li><Icon name="check" />Pick what matters and drop the noise</li>
-                <li><Icon name="check" />Compile the story your brief asks for</li>
-              </ul>
-            </div>
-            <div>
-              <p className={styles.duoLabel}>2. AI makes it client-ready</p>
-              <ul>
-                <li><Icon name="check" />Turns the insights into clear cards, charts and a deck</li>
-                <li><Icon name="check" />Puts the data behind every card in a chart</li>
-                <li><Icon name="check" />Seven checking agents flag doubtful numbers and claims</li>
-                <li><Icon name="check" />Hands back to the strategist for a final check against the brief</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* ── HOW IT WORKS ── */}
         <section className={styles.section} id="how">
           <div className={styles.head}>
@@ -429,16 +425,6 @@ export default async function Home() {
           <div className={styles.inlineCta}>
             <a href="#pilot" className={styles.btnPrimary}>Pilot it on your next brief <Icon name="arrow" /></a>
           </div>
-        </section>
-
-        {/* ── PRODUCT TOUR ── */}
-        <section className={`${styles.section} ${styles.tint}`} id="tour">
-          <div className={styles.head}>
-            <p className={styles.kicker}>Inside PRISM</p>
-            <h2>What you see, screen by screen.</h2>
-            <p className={styles.lede}>Product previews with sample data.</p>
-          </div>
-          <ProductTour />
         </section>
 
         {/* ── SAMPLE REPORT ── */}
@@ -466,7 +452,24 @@ export default async function Home() {
               </article>
             ))}
           </div>
+          <div className={styles.resolve}>
+            <p className={styles.resolveLabel}>How three people read the culture card</p>
+            <ol>
+              {READING.map((r, i) => (
+                <li key={r.title}>
+                  <span>{i + 1}</span>
+                  <div>
+                    <h3>{r.title}: {r.asks}</h3>
+                    <p>{r.then}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className={styles.footnote}>Illustrative example. Figures are not from a real client.</p>
+          <div className={styles.inlineCta}>
+            <a href="#pilot" className={styles.btnPrimary}>Test this on a live brief <Icon name="arrow" /></a>
+          </div>
         </section>
 
         {/* ── TRUST ── */}
@@ -499,6 +502,48 @@ export default async function Home() {
           </ol>
         </section>
 
+        {/* ── PILOT ── */}
+        <section className={styles.section} id="pilot">
+          <div className={styles.pilot}>
+            <div>
+              <p className={styles.kicker}>Pilot</p>
+              <h2>Prove it on your own briefs before anyone signs anything.</h2>
+              <ol className={styles.pilotSteps}>
+                {PILOT_STEPS.map((p, i) => (
+                  <li key={p.title}>
+                    <span>{i + 1}</span>
+                    <div>
+                      <h3>{p.title}</h3>
+                      <p>{p.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className={styles.formCard}>
+              <h3 className={styles.formTitle}>Request a pilot</h3>
+              <p>Three fields. We reply to your work email, and price is agreed after you have seen the output.</p>
+              <PilotForm />
+            </div>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section className={styles.section}>
+          <div className={styles.head}>
+            <p className={styles.kicker}>Questions</p>
+            <h2>The short answers.</h2>
+          </div>
+          <div className={styles.faq}>
+            {FAQ.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* ── COMPARE ── */}
         <section className={styles.section}>
           <div className={styles.head}>
@@ -520,6 +565,38 @@ export default async function Home() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </section>
+
+        {/* ── PRODUCT TOUR ── */}
+        <section className={`${styles.section} ${styles.tint}`} id="tour">
+          <div className={styles.head}>
+            <p className={styles.kicker}>Inside PRISM</p>
+            <h2>What you see, screen by screen.</h2>
+            <p className={styles.lede}>Product previews with sample data.</p>
+          </div>
+          <ProductTour />
+        </section>
+
+        {/* ── BRIEF QUESTIONS ── */}
+        <section className={styles.section} id="questions">
+          <div className={styles.head}>
+            <p className={styles.kicker}>What you can bring us</p>
+            <h2>The questions that rarely have one source.</h2>
+            <p className={styles.lede}>Reworded from real briefs, with brand and place names removed.</p>
+          </div>
+          <ul className={styles.sources} aria-label="Kinds of brief">
+            {BRIEF_TYPES.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+          <div className={styles.roles}>
+            {BRIEF_QUESTIONS.map((q) => (
+              <article key={q.title} className={styles.role}>
+                <p className={styles.roleWho}>{q.title}</p>
+                <ul>
+                  {q.asks.map((a) => <li key={a}><p>{a}</p></li>)}
+                </ul>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -558,54 +635,12 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ── PILOT ── */}
-        <section className={styles.section} id="pilot">
-          <div className={styles.pilot}>
-            <div>
-              <p className={styles.kicker}>Pilot</p>
-              <h2>Prove it on your own briefs before anyone signs anything.</h2>
-              <ol className={styles.pilotSteps}>
-                {PILOT_STEPS.map((p, i) => (
-                  <li key={p.title}>
-                    <span>{i + 1}</span>
-                    <div>
-                      <h3>{p.title}</h3>
-                      <p>{p.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className={styles.formCard}>
-              <h3 className={styles.formTitle}>Request a pilot</h3>
-              <PilotForm />
-            </div>
-          </div>
-        </section>
-
-        {/* ── FAQ ── */}
-        <section className={styles.section}>
-          <div className={styles.head}>
-            <p className={styles.kicker}>Questions</p>
-            <h2>The short answers.</h2>
-          </div>
-          <div className={styles.faq}>
-            {FAQ.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
         {/* ── FINAL CTA ── */}
         <section className={styles.final}>
           <h2>Every source sees part of the story. We bring the whole one to your&nbsp;pitch.</h2>
           <p>Run PRISM on your own live briefs and judge it on the output, not the pitch.</p>
           <div className={styles.ctas}>
             <a href="#pilot" className={styles.btnLight}>Book a pilot <Icon name="arrow" /></a>
-            <Link href="/signup" className={styles.btnGhost}>Start a brief yourself</Link>
           </div>
         </section>
       </main>
@@ -613,6 +648,7 @@ export default async function Home() {
       <footer className={styles.footer}>
         <div className={styles.brand}><PrismMark /><span>PRISM</span></div>
         <nav aria-label="Footer">
+          <Link href="/privacy">Privacy</Link>
           <Link href="/login">Sign in</Link>
         </nav>
         <span>© {new Date().getFullYear()} Fluo Digital</span>

@@ -8,8 +8,6 @@
 import { useState } from 'react';
 import styles from '@/app/home.module.css';
 
-const TEAM_SIZES = ['1–10 strategists', '11–50 strategists', '51–200 strategists', '200+ (multi-agency group)'];
-
 export default function PilotForm() {
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [errors, setErrors] = useState({});
@@ -84,16 +82,6 @@ export default function PilotForm() {
           <input {...fieldProps('company')} autoComplete="organization" required />
           {err('company')}
         </div>
-        <div className={styles.formField}>
-          <label htmlFor="pilot-role">Your role <span>(optional)</span></label>
-          <input {...fieldProps('role')} autoComplete="organization-title" placeholder="e.g. Head of Strategy" />
-        </div>
-      </div>
-      <div className={styles.formField}>
-        <label htmlFor="pilot-teamSize">Strategy team size</label>
-        <select {...fieldProps('teamSize')} defaultValue={TEAM_SIZES[1]}>
-          {TEAM_SIZES.map((s) => <option key={s}>{s}</option>)}
-        </select>
       </div>
       <div className={styles.formField}>
         <label htmlFor="pilot-message">What should the pilot prove? <span>(optional)</span></label>

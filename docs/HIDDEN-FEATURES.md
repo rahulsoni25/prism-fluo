@@ -99,6 +99,17 @@ is a one-line change in each case.
 
 ---
 
+## 7. 📄 Old `/story` and `/council` pages
+
+| | |
+|---|---|
+| **Location** | Removed from `app/`; last present on `main` at commit `9ae6d50` |
+| **Hidden via** | Files deleted, both paths redirect to `/` in `next.config.mjs` |
+| **Why hidden** | Claimed features the product does not have (SSO, audit log, row citations, price tiers) |
+| **Hidden on** | 2026-12-14 |
+| **To do before restoring** | Rewrite every claim against the code |
+| **Surface when user asks about** | pricing page · sales page · product story |
+
 ## Pattern used everywhere (deliberate)
 
 All four hidden items use the same architectural approach:

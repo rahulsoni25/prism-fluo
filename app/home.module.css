@@ -416,3 +416,9 @@
 .afterCols li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: var(--body); }
 .afterCols .icon { box-sizing: border-box; flex-shrink: 0; width: 22px; height: 22px; padding: 4px; margin-top: 1px; border-radius: 50%; background: #d1fae5; color: #047857; }
 @media (max-width: 920px) { .roles { grid-template-columns: 1fr; } .afterCols { grid-template-columns: 1fr; } }
+
+.rolesTwo { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 920px) { .rolesTwo { grid-template-columns: 1fr; } }
+
+.nav .brand { min-height: 44px; }
+.formCard > p { margin: 8px 0 18px; color: var(--muted); }

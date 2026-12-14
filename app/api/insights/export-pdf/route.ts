@@ -28,17 +28,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'analysisId required' }, { status: 400 });
     }
 
-    // Fetch analysis. Ownership check relaxed to match the presentation
-    // generate route (single-user tool, historical analyses have varied
-    // user_ids). Cross-user access logged for audit only.
+    // Owner check is part of the WHERE: another user's analysis reads as not found.
     const { rows } = await db.query(
       `SELECT
         a.id, a.user_id, a.sheet_name, a.results_json, a.brief_id,
         b.brand, b.objective
       FROM analyses a
       LEFT JOIN briefs b ON a.brief_id = b.id
-      WHERE a.id = $1`,
-      [analysisId],
+      WHERE a.id = $1 AND (a.user_id = $2 OR a.user_id IS NULL)`,
+      [analysisId, session.userId],
     );
 
     if (rows.length === 0) {
@@ -46,11 +44,6 @@ export async function POST(req: NextRequest) {
         { error: 'Analysis not found' },
         { status: 404 }
       );
-    }
-    if (rows[0].user_id && rows[0].user_id !== session.userId) {
-      console.warn('[export-pdf:POST] cross-user access:', {
-        analysisId, owner: rows[0].user_id, requester: session.userId,
-      });
     }
 
     const analysis = rows[0];
@@ -107,15 +100,15 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'id parameter required' }, { status: 400 });
     }
 
-    // Fetch analysis. Same relaxed ownership pattern as POST above.
+    // Same owner check as POST above.
     const { rows } = await db.query(
       `SELECT
         a.id, a.user_id, a.sheet_name, a.results_json, a.brief_id,
         b.brand, b.objective
       FROM analyses a
       LEFT JOIN briefs b ON a.brief_id = b.id
-      WHERE a.id = $1`,
-      [analysisId],
+      WHERE a.id = $1 AND (a.user_id = $2 OR a.user_id IS NULL)`,
+      [analysisId, session.userId],
     );
 
     if (rows.length === 0) {
@@ -123,11 +116,6 @@ export async function GET(req: NextRequest) {
         { error: 'Analysis not found' },
         { status: 404 }
       );
-    }
-    if (rows[0].user_id && rows[0].user_id !== session.userId) {
-      console.warn('[export-pdf:GET] cross-user access:', {
-        analysisId, owner: rows[0].user_id, requester: session.userId,
-      });
     }
 
     const analysis = rows[0];
