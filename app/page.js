@@ -256,7 +256,8 @@ export default async function Home() {
               <a href="#trust">Why trust it</a>
               <a href="#scale">For groups</a>
                   <Link href="/signup">Start a brief</Link>
-              <Link href="/login">Sign in</Link>
+              <Link href="/privacy">Privacy</Link>
+          <Link href="/login">Sign in</Link>
             </div>
           </details>
         </div>
@@ -613,6 +614,7 @@ export default async function Home() {
       <footer className={styles.footer}>
         <div className={styles.brand}><PrismMark /><span>PRISM</span></div>
         <nav aria-label="Footer">
+          <Link href="/privacy">Privacy</Link>
           <Link href="/login">Sign in</Link>
         </nav>
         <span>© {new Date().getFullYear()} Fluo Digital</span>

@@ -64,6 +64,15 @@ const nextConfig = {
   // into the final image — no node_modules needed at runtime (~50 MB image).
   output: 'standalone',
 
+  // Old sales pages made claims the product does not support; see
+  // docs/HIDDEN-FEATURES.md before restoring either one.
+  async redirects() {
+    return [
+      { source: '/story', destination: '/', permanent: false },
+      { source: '/council', destination: '/', permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       // Apply security headers to every path

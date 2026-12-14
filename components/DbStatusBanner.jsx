@@ -18,7 +18,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 // Public marketing pages never show the banner: a prospect has no data to lose.
-const PUBLIC_MARKETING = ['/', '/council', '/story'];
+const PUBLIC_MARKETING = ['/', '/privacy'];
 
 export default function DbStatusBanner() {
   const [status, setStatus] = useState('checking');  // 'checking' | 'ok' | 'down'

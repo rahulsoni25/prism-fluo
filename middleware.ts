@@ -19,8 +19,7 @@ import { verifySession, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 
 const PUBLIC_PATHS = [
   '/',            // product landing page (logged-in users bounce to /dashboard)
-  '/council',     // feature / pricing page
-  '/story',       // narrative explainer
+  '/privacy',     // data handling notice
   '/login',
   '/signup',
   '/forgot-password',
@@ -29,6 +28,7 @@ const PUBLIC_PATHS = [
 const PUBLIC_API_PREFIXES = [
   '/api/auth/',
   '/api/health',
+  '/api/keepalive', // hourly Vercel cron; runs SELECT 1 only
   '/api/version',
   '/api/pilot',     // public landing-page pilot form (honeypot + rate limit inside)
   '/api/debug-db',
