@@ -39,7 +39,6 @@ PRISM is an **agency intelligence platform**. It lets marketing/research teams:
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service key (bypasses RLS, used for PostgREST fallback) |
 | `AUTH_SECRET` | Secret for signing session JWTs |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google OAuth |
-| `AUTH_DEMO_OPEN` | `true` = allow demo email login (default on) |
 | `GEMINI_API_KEY` | Google Gemini 2.5 API key |
 | `NEXT_PUBLIC_APP_URL` | `https://prism-fluo.vercel.app` |
 
@@ -145,7 +144,7 @@ The `resolveUserIds(session)` helper in `app/api/briefs/route.js` handles this b
 ```
 app/
   api/
-    auth/login/route.ts        — demo login
+    auth/login/route.ts        — email and password login
     auth/logout/route.ts       — sign out (clears cookie with full options)
     auth/me/route.ts           — session info
     briefs/route.js            — GET/POST briefs with resolveUserIds()
@@ -212,14 +211,6 @@ npx vercel --prod --yes
 # 5. Verify
 curl https://prism-fluo.vercel.app/api/version
 ```
-
----
-
-## Demo Login
-
-- URL: https://prism-fluo.vercel.app/login
-- Email: `sarah@wunderman.com` (or any `@wunderman.com` / `@fluo.ai` email)
-- Password: anything (demo mode accepts all passwords)
 
 ---
 

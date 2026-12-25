@@ -12,6 +12,5 @@ export async function GET() {
   return NextResponse.json({
     google:   Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET),
     linkedin: Boolean(process.env.AUTH_LINKEDIN_ID && process.env.AUTH_LINKEDIN_SECRET),
-    demo:     process.env.AUTH_DEMO_OPEN !== 'false',
   });
 }

@@ -2,10 +2,11 @@
  * POST /api/auth/forgot-password
  * Body: { email }
  *
- * If the email exists AND the user has a password_hash (i.e. they signed up
- * via the email flow, not pure OAuth/demo), we create a one-time reset token
- * and email them a link. Otherwise we still respond 200 with the same body —
- * this prevents account enumeration ("does X have an account here?").
+ * If the email has an account we create a one-time reset token and email a
+ * link. This also works for accounts without a password (Google sign-ups):
+ * the link proves they own the mailbox, so they can set a first password.
+ * Otherwise we still respond 200 with the same body, which prevents account
+ * enumeration ("does X have an account here?").
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
   try {
     await ensureTable();
     const { rows } = await db.query(
-      'SELECT id, email, name FROM users WHERE email = $1 AND password_hash IS NOT NULL',
+      'SELECT id, email, name FROM users WHERE email = $1',
       [email],
     );
 

@@ -261,7 +261,6 @@ Commit: `efbd3b5`
 | `AUTH_SECRET` | Session cookie signing (`openssl rand -base64 32`) |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google OAuth |
 | `AUTH_LINKEDIN_ID` / `AUTH_LINKEDIN_SECRET` | LinkedIn OAuth (optional) |
-| `AUTH_DEMO_OPEN` | `false` to disable demo login (default `true`) |
 | SMTP credentials | Email notifications via nodemailer |
 
 ---
