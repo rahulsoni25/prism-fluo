@@ -1,8 +1,15 @@
 import Link from 'next/link';
+import { SHARE_IMAGE } from '@/lib/landing';
+
+const TITLE = 'Privacy and data handling';
+const DESCRIPTION = 'What PRISM stores, where it goes and which services process it.';
 
 export const metadata = {
-  title: 'Privacy and data handling',
-  description: 'What PRISM stores, where it goes and which services process it.',
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/privacy' },
+  openGraph: { type: 'website', locale: 'en_IN', title: TITLE, description: DESCRIPTION, siteName: 'PRISM', url: '/privacy', images: [SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 // Every statement here must match the code. Update this page when a data flow changes.

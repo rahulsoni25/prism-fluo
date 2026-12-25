@@ -77,6 +77,14 @@ const nextConfig = {
     return [
       // Apply security headers to every path
       { source: '/:path*', headers: SECURITY_HEADERS },
+      // Forms and shared client reports stay out of search results. Every gated
+      // app URL redirects to /login?next=..., so this covers those too.
+      ...['/login', '/signup', '/forgot-password', '/reset-password', '/share/:path*'].map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      })),
+      // The link-preview image is meant to be shown on other sites
+      { source: '/og.png', headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }] },
       // Stricter caching directive on API routes (no caching of session data)
       {
         source: '/api/:path*',

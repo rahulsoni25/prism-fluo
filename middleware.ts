@@ -12,6 +12,7 @@
  *   /api/version          — used for deploy verification
  *   /_next/*              — Next.js static assets
  *   /favicon.ico, *.png   — static
+ *   /robots.txt, /sitemap.xml, /llms.txt — read by search engines and AI tools
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -34,6 +35,8 @@ const PUBLIC_API_PREFIXES = [
   '/api/debug-db',
   '/api/migrate',   // one-shot idempotent DDL — safe to expose, no data leak
 ];
+// Crawlers never sign in. Gated, these files redirect to the login page.
+const CRAWLER_FILES = ['/robots.txt', '/sitemap.xml', '/llms.txt'];
 // Static assets — never gate
 function isStatic(pathname: string): boolean {
   return (
@@ -48,6 +51,7 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (isStatic(pathname)) return NextResponse.next();
+  if (CRAWLER_FILES.includes(pathname)) return NextResponse.next();
   if (PUBLIC_PATHS.includes(pathname)) return NextResponse.next();
   if (PUBLIC_API_PREFIXES.some(p => pathname.startsWith(p))) return NextResponse.next();
 

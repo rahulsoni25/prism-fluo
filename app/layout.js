@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Calistoga, Inter, JetBrains_Mono } from "next/font/google";
 import DbStatusBanner from "@/components/DbStatusBanner";
+import { SHARE_IMAGE, SITE_URL } from "@/lib/landing";
 
 const display = Calistoga({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -17,7 +18,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
  * sales-ready out of the box.
  */
 export const metadata = {
-  metadataBase: new URL('https://prism-fluo.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "PRISM — Every market signal. One stronger pitch.",
     template: "%s · PRISM",
@@ -29,18 +30,25 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://prism-fluo.vercel.app',
     siteName: 'PRISM',
     title: 'PRISM — Every market signal. One stronger pitch.',
     description:
       'Human-led insight for agencies, brands and media owners. Every insight answers the brief, and every number is checked.',
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'PRISM — Every market signal. One stronger pitch.',
     description: 'Human-led insight for agencies, brands and media owners. Every number checked.',
+    images: [SHARE_IMAGE],
   },
   robots: { index: true, follow: true },
+  // Ownership codes for Google Search Console and Bing Webmaster Tools.
+  // Both are public values; the tags are left out while the settings are empty.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export default function RootLayout({ children }) {

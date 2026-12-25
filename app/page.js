@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Calistoga, Inter, JetBrains_Mono } from 'next/font/google';
 import PilotForm from '@/components/landing/PilotForm';
 import ProductTour from '@/components/landing/ProductTour';
+import { DEFINITION, FAQ, SEO_DESCRIPTION, SEO_TITLE, SHARE_IMAGE, structuredData } from '@/lib/landing';
 import styles from './home.module.css';
 
 // Type system (ui-ux-pro-max "PRISM" design system): editorial display
@@ -30,15 +31,15 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
  * Logged-in users bounce to /dashboard.
  */
 
-const TITLE = 'PRISM — Every market signal. One stronger pitch.';
-const DESCRIPTION =
-  'Senior strategists read every research source you have against your brief and turn ten different answers into one. AI makes it a polished deck. Every insight answers the brief, and the numbers are checked before delivery.';
+// The search title says what PRISM is; the shared-link title keeps the hook.
+const SHARE_TITLE = 'PRISM — Every market signal. One stronger pitch.';
 
 export const metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, siteName: 'PRISM', url: 'https://prism-fluo.vercel.app' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  title: { absolute: SEO_TITLE },
+  description: SEO_DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'en_IN', title: SHARE_TITLE, description: SEO_DESCRIPTION, siteName: 'PRISM', url: '/', images: [SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: SEO_DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 const SOURCES = ['Search demand', 'Social conversation', 'Marketplace sales', 'Trend signals', 'Consumer surveys', 'Category data', 'Decks & PDFs'];
@@ -237,43 +238,16 @@ const PILOT_STEPS = [
   { title: 'Decide with evidence', body: 'A short read-out against the success measures. Roll out, extend, or walk away.' },
 ];
 
-const FAQ = [
-  {
-    q: 'What does PRISM actually do?',
-    a: 'It is a human-led insight service. Our strategists find the insights in the research you already have, built around your brief. AI then turns them into insight cards (observation, number, source, recommendation) grouped into Content, Commerce, Communication and Culture, plus a PowerPoint deck.',
-  },
-  {
-    q: 'Do I need to bring my own data?',
-    a: 'Yes. PRISM is not a data provider. It works on the research your team already pays for: consumer surveys, search data, social listening, marketplace data, trend data, client decks, PDFs and spreadsheets. If it exports to Excel or CSV, we can usually work with it.',
-  },
-  {
-    q: 'How do you stop AI making numbers up?',
-    a: 'The insights come from people, not from a model. AI only presents what our strategists found. Seven checking agents then flag doubtful numbers and claims and cross-check each other, and a strategist fixes anything flagged and checks the final deck against your brief.',
-  },
-  {
-    q: 'Who finds the insights?',
-    a: 'Senior strategists from the PRISM team. They read your brief, work through your data with the right tool for each source and compile the insights. AI then designs the deck and checks the numbers, and the same strategist confirms every slide answers the brief before it reaches you.',
-  },
-  {
-    q: 'How does a pilot work?',
-    a: 'We run PRISM on 3 to 5 of your live briefs, against success measures we agree with you up front. At the end you get a read-out and decide whether to roll out.',
-  },
-  {
-    q: 'Can it work across several agencies in one group?',
-    a: 'Yes. The method and the seven checking agents are the same for every user, so quality is consistent across agencies. An automated check also flags unexpected brand names before anything goes out.',
-  },
-  {
-    q: 'What does it cost?',
-    a: 'It depends on the number of briefs and the turnaround you need. We agree pricing with you during the pilot, once you have seen the output.',
-  },
-];
-
 export default async function Home() {
   const session = await getSession().catch(() => null);
   if (session) redirect('/dashboard');
 
   return (
     <div className={`${styles.page} ${display.variable} ${sans.variable} ${mono.variable}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, '\\u003c') }}
+      />
       {/* ── NAV ── */}
       <header className={styles.nav}>
         <Link href="/" className={styles.brand} aria-label="PRISM home">
@@ -317,7 +291,7 @@ export default async function Home() {
               <em className={styles.accentLine}>One stronger&nbsp;pitch.</em>
             </h1>
             <p className={styles.heroSub}>
-              We bring together search, social, marketplace sales, trend signals, consumer
+              {DEFINITION} We bring together search, social, marketplace sales, trend signals, consumer
               surveys and category data, and our strategists turn them into the insight your
               brief needs. AI makes it client-ready, a team of checking agents
               reviews the numbers, and a strategist signs off. Insights you can put your name on.
