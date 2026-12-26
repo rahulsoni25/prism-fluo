@@ -71,6 +71,7 @@ async function fetchActiveLink(briefId: string): Promise<any | null> {
     `SELECT token, brief_id, created_at, expires_at, revoked_at, view_count, last_viewed
        FROM share_links
       WHERE brief_id = $1 AND revoked_at IS NULL
+        AND (expires_at IS NULL OR expires_at > NOW())
       ORDER BY created_at DESC LIMIT 1`,
     [briefId],
   ).catch(() => ({ rows: [] as any[] }));

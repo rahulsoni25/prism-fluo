@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { Calistoga, Inter, JetBrains_Mono } from 'next/font/google';
 import PilotForm from '@/components/landing/PilotForm';
 import ProductTour from '@/components/landing/ProductTour';
-import { DEFINITION, FAQ, SEO_DESCRIPTION, SEO_TITLE, SHARE_IMAGE, structuredData } from '@/lib/landing';
+import { DEFINITION, FAQ, SEO_DESCRIPTION, SEO_TITLE, SHARE_IMAGE, jsonLd, structuredData } from '@/lib/landing';
+import { GUIDES } from '@/lib/guides';
+import { guidePath } from '@/lib/public-paths';
 import styles from './home.module.css';
 
 // Type system (ui-ux-pro-max "PRISM" design system): editorial display
@@ -246,7 +248,7 @@ export default async function Home() {
     <div className={`${styles.page} ${display.variable} ${sans.variable} ${mono.variable}`}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData()) }}
       />
       {/* ── NAV ── */}
       <header className={styles.nav}>
@@ -622,6 +624,7 @@ export default async function Home() {
       <footer className={styles.footer}>
         <div className={styles.brand}><PrismMark /><span>PRISM</span></div>
         <nav aria-label="Footer">
+          {GUIDES.map((g) => <Link key={g.slug} href={guidePath(g.slug)}>{g.nav}</Link>)}
           <Link href="/privacy">Privacy</Link>
           <Link href="/login">Sign in</Link>
         </nav>

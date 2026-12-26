@@ -16,11 +16,11 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { INDEXED_PATHS } from '@/lib/public-paths';
 import { verifySession, SESSION_COOKIE_NAME } from '@/lib/auth/session';
 
 const PUBLIC_PATHS = [
-  '/',            // product landing page (logged-in users bounce to /dashboard)
-  '/privacy',     // data handling notice
+  ...INDEXED_PATHS, // landing page, privacy notice, guides
   '/login',
   '/signup',
   '/forgot-password',
@@ -52,6 +52,8 @@ export async function middleware(req: NextRequest) {
 
   if (isStatic(pathname)) return NextResponse.next();
   if (CRAWLER_FILES.includes(pathname)) return NextResponse.next();
+  // Client share links carry their own secret; lib/share.ts checks it.
+  if (/^\/share\/[^/]+$/.test(pathname)) return NextResponse.next();
   if (PUBLIC_PATHS.includes(pathname)) return NextResponse.next();
   if (PUBLIC_API_PREFIXES.some(p => pathname.startsWith(p))) return NextResponse.next();
 

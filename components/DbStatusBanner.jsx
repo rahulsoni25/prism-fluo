@@ -16,16 +16,17 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { INDEXED_PATHS } from '@/lib/public-paths';
 
-// Public marketing pages never show the banner: a prospect has no data to lose.
-const PUBLIC_MARKETING = ['/', '/privacy'];
+// Public pages and client share links never show the banner: those visitors
+// have no data of their own here to lose.
 
 export default function DbStatusBanner() {
   const [status, setStatus] = useState('checking');  // 'checking' | 'ok' | 'down'
   const [lastCheck, setLastCheck] = useState(null);
   const [checking, setChecking] = useState(false);
   const pathname = usePathname();
-  const isPublic = PUBLIC_MARKETING.includes(pathname);
+  const isPublic = INDEXED_PATHS.includes(pathname) || pathname.startsWith('/share/');
 
   async function ping() {
     setChecking(true);
